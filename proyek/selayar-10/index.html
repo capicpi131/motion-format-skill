@@ -18,11 +18,11 @@
 #ov{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 .selubung{position:absolute;left:-140px;width:1360px;height:560px;pointer-events:none;z-index:5;opacity:0;
   background:radial-gradient(ellipse 50% 44% at 50% 50%,rgba(7,11,18,.62),rgba(7,11,18,0) 100%)}
-.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;
+.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;font-variant-numeric:lining-nums;
   font:700 230px/1 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.08em;
   text-shadow:0 4px 4px rgba(6,9,15,.85),0 0 34px rgba(6,9,15,.7),0 0 90px rgba(255,180,110,.28)}
 .judul small{display:block;margin-top:18px;font:600 50px/1.15 'Cormorant Garamond',serif;letter-spacing:.3em;color:#F6C27C}
-.kartu{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
+.kartu{font-variant-numeric:lining-nums;position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
   font:700 96px/1.02 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.06em;
   text-shadow:0 3px 3px rgba(6,9,15,.85),0 0 30px rgba(6,9,15,.75)}
 .kartu small{display:block;margin-top:22px;font:600 44px/1.25 'Cormorant Garamond',serif;letter-spacing:.24em;color:#F6C27C}
@@ -562,10 +562,10 @@ const texSeng = (() => { const c = kanvas(512, 512), x = c.getContext('2d'); x.f
   return tekstur(c, [5, 2]); })();
 const mSeng = new THREE.MeshStandardMaterial({map: texSeng, bumpMap: texSeng, bumpScale: .8, metalness: .45, roughness: .5, side: THREE.DoubleSide});
 MASJID.traverse(o => { if (o.material === mIjuk) o.material = mSeng; });
-UK.uKd.value = .00045; Object.assign(GRADE, {ex: 1.18, hangat: .75, bl: .7});
+UK.uKd.value = .0002; Object.assign(GRADE, {ex: 1.18, hangat: .75, bl: .7});
 GELAP = t => 1 - sstep(0, .3, t) * (1 - sstep(MOMEN.DUR - .9, MOMEN.DUR, t));
 const KUNCI_ADEGAN = [[0, [-18, H0 + 3, 16], [0, H0 + 5, 0]], [MOMEN.masjid, [-17, H0 + 4.5, 17], [0, H0 + 6, 0]], [MOMEN.seng + .6, [-24, H0 + 13, 26], [0, H0 + 5, 0]],
-  [MOMEN.dan + .6, [-70, H0 + 48, 80], [20, H0 - 6, -20]], [MOMEN.DUR, [-190, H0 + 150, 230], [60, Y_LAUT, -60]]];
+  [MOMEN.dan + .6, [-62, H0 + 38, 74], [20, H0 - 6, -20]], [MOMEN.DUR, [-140, H0 + 92, 165], [60, Y_LAUT, -60]]];
 const L_SENG = lbl('atap kini seng', 160, -260), L_MASJID = lbl('Masjid Tua Gantarang', -160, -260);
 function ekstra(t) { GRADE.fokus = [0, H0 + 6 - 20 * sstep(MOMEN.dan, MOMEN.DUR, t), 0]; }
 function teks(t) { subLatar(t); taruh('#tJudul', AMAN.atas + 60); taruh('#tTanya', AMAN.atas + 120);

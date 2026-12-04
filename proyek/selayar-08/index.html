@@ -18,11 +18,11 @@
 #ov{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 .selubung{position:absolute;left:-140px;width:1360px;height:560px;pointer-events:none;z-index:5;opacity:0;
   background:radial-gradient(ellipse 50% 44% at 50% 50%,rgba(7,11,18,.62),rgba(7,11,18,0) 100%)}
-.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;
+.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;font-variant-numeric:lining-nums;
   font:700 230px/1 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.08em;
   text-shadow:0 4px 4px rgba(6,9,15,.85),0 0 34px rgba(6,9,15,.7),0 0 90px rgba(255,180,110,.28)}
 .judul small{display:block;margin-top:18px;font:600 50px/1.15 'Cormorant Garamond',serif;letter-spacing:.3em;color:#F6C27C}
-.kartu{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
+.kartu{font-variant-numeric:lining-nums;position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
   font:700 96px/1.02 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.06em;
   text-shadow:0 3px 3px rgba(6,9,15,.85),0 0 30px rgba(6,9,15,.75)}
 .kartu small{display:block;margin-top:22px;font:600 44px/1.25 'Cormorant Garamond',serif;letter-spacing:.24em;color:#F6C27C}
@@ -562,13 +562,13 @@ const TIANG = [], mT = i => new THREE.MeshStandardMaterial({map: texKayu, roughn
   const m = tambah(new THREE.CylinderGeometry(.17, .19, h - .5, 10), mT(), x, .5 + (h - .5) / 2, z); TIANG.push(m); }));
 const UTAMA = tambah(new THREE.CylinderGeometry(.24, .26, WH + 3.6 - 1.15, 12), mT(), 0, 1.15 + (WH + 3.6 - 1.15) / 2, 0); TIANG.push(UTAMA);
 [[1.4, 1.2], [-1.4, 1.2], [1.4, -1.2], [-1.4, -1.2]].forEach(([x, z]) => { const b = tambah(new THREE.BoxGeometry(Math.hypot(x, z), .22, .22), mKayu, x / 2, WH + 1.6, z / 2); b.rotation.y = -Math.atan2(z, x); });
-const CELAH = kilau('#FFD27A', 2.4); CELAH.position.set(0, H0 + .82, 0); CELAH.material.opacity = 0;
+const CELAH = kilau('#FFD27A', 1.6); CELAH.position.set(0, H0 + .82, 0); CELAH.material.opacity = 0;
 // garis rangka "sinar-x"
 const mGaris = new THREE.LineBasicMaterial({color: C('#FFD9A0'), transparent: true, opacity: 0, depthWrite: false, fog: false}); mGaris.userData.kb = 1;
 MASJID.children.slice().forEach(m => { if (!m.isMesh || TIANG.includes(m)) return; const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 25), mGaris); l.position.copy(m.position); l.rotation.copy(m.rotation); l.scale.copy(m.scale); MASJID.add(l); });
 const PUDAR = [mBatuD, mIjuk, mBatu, mGelap, mKayu]; PUDAR.forEach(m => { m.transparent = true; });
 const KUNCI_ADEGAN = [[0, [-26, H0 + 4, 24], [0, H0 + 4.5, 0]], [MOMEN.dinding - .2, [-8.5, H0 + 2.2, 11], [-3, H0 + 1.8, 5.3]], [MOMEN.dalam - .4, [-6.5, H0 + 2.6, 10.5], [1, H0 + 2.2, 5.3]],
-  [MOMEN.tujuh + .3, [-14, H0 + 12, 15], [0, H0 + 3, 0]], [MOMEN.utama + .2, [-10, H0 + 7, 11], [0, H0 + 2.2, 0]], [MOMEN.DUR, [-5.5, H0 + 3.2, 6.6], [0, H0 + 1.2, 0]]];
+  [MOMEN.tujuh + .3, [-14, H0 + 12, 15], [0, H0 + 3, 0]], [MOMEN.utama + .2, [-10, H0 + 7, 11], [0, H0 + 2.2, 0]], [MOMEN.DUR, [-8.5, H0 + 3.8, 9.8], [0, H0 + 1.5, 0]]];
 const L_BATU = lbl('batu kali tanpa perekat', 150, -280), L_CELAH = lbl('tak menyentuh lantai', 150, -240);
 let NYALA = 0;
 function ekstra(t) { const x = sstep(MOMEN.dalam - .2, MOMEN.dalam + 1.2, t);
@@ -576,8 +576,8 @@ function ekstra(t) { const x = sstep(MOMEN.dalam - .2, MOMEN.dalam + 1.2, t);
   mGaris.opacity = .55 * x; GRADE.ex = 1.15 + .1 * x;
   const t0 = MOMEN.tujuh, t1 = MOMEN.rakaat + .6; NYALA = 0;
   TIANG.forEach((m, i) => { const on = i < 16 ? lerp(t0, t1, i / 15) : t1 + .5, k = sstep(on, on + .25, t); if (t > on) NYALA = i + 1;
-    m.material.emissiveIntensity = k * (i === 16 ? .9 + .3 * sstep(MOMEN.utama, MOMEN.utama + .6, t) : .55) * (1 - .4 * sstep(MOMEN.utama, MOMEN.utama + .6, t) * (i < 16)); });
-  CELAH.material.opacity = .8 * sstep(MOMEN.utama + .3, MOMEN.utama + 1, t) * (.85 + .15 * Math.sin(t * 5)); }
+    m.material.emissiveIntensity = k * (i === 16 ? .35 + .2 * sstep(MOMEN.utama, MOMEN.utama + .6, t) : .22) * (1 - .4 * sstep(MOMEN.utama, MOMEN.utama + .6, t) * (i < 16)); });
+  CELAH.material.opacity = .45 * sstep(MOMEN.utama + .3, MOMEN.utama + 1, t) * (.85 + .15 * Math.sin(t * 5)); }
 function teks(t) { subLatar(t); taruh('#kTiang', AMAN.atas + 70); taruh('#hitung', AMAN.atas + 60);
   const [bx, by] = proyeksi(-3.5, H0 + 2.2, 5.3); L_BATU.atur(t, MOMEN.dinding + .2, MOMEN.dalam - .3, bx, by);
   const [cx, cy] = proyeksi(0, H0 + .85, 0); L_CELAH.atur(t, MOMEN.lantai - .3, MOMEN.DUR - .4, cx, cy);

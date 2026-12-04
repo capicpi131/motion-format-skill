@@ -18,11 +18,11 @@
 #ov{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 .selubung{position:absolute;left:-140px;width:1360px;height:560px;pointer-events:none;z-index:5;opacity:0;
   background:radial-gradient(ellipse 50% 44% at 50% 50%,rgba(7,11,18,.62),rgba(7,11,18,0) 100%)}
-.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;
+.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;font-variant-numeric:lining-nums;
   font:700 230px/1 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.08em;
   text-shadow:0 4px 4px rgba(6,9,15,.85),0 0 34px rgba(6,9,15,.7),0 0 90px rgba(255,180,110,.28)}
 .judul small{display:block;margin-top:18px;font:600 50px/1.15 'Cormorant Garamond',serif;letter-spacing:.3em;color:#F6C27C}
-.kartu{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
+.kartu{font-variant-numeric:lining-nums;position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
   font:700 96px/1.02 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.06em;
   text-shadow:0 3px 3px rgba(6,9,15,.85),0 0 30px rgba(6,9,15,.75)}
 .kartu small{display:block;margin-top:22px;font:600 44px/1.25 'Cormorant Garamond',serif;letter-spacing:.24em;color:#F6C27C}
@@ -50,6 +50,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div class="selubung" id="vJudul"></div>
 <div class="selubung" id="vSub"></div>
 <canvas id="ov"></canvas>
+<div class="kick" id="kick1">DIYAKINI WARGA</div>
 <div id="gelap"></div>
 <svg id="mfLab" viewBox="0 0 1080 1920"></svg>
 <div id="mfSub"></div>
@@ -554,7 +555,7 @@ let GELAP = t => 1 - sstep(0, .3, t) * (1 - sstep(MOMEN.DUR - .4, MOMEN.DUR, t))
 const H0 = Hh(0, 0);
 
 PERAHU.forEach(p => p.visible = false);
-UK.uKd.value = .0042; UK.uKh.value = 9; matahari.intensity = 2.6;
+UK.uKd.value = .02; UK.uKh.value = 10; matahari.intensity = 2.2; KELAPA.forEach(k => { if (k.x < 5 && Math.abs(k.z) < 34) k.s = .0001; });
 Object.assign(GRADE, {ex: 1.1, sat: .86, hangat: .3, tilt: .45});
 const GX = -21, GZ = -3, GY = Hh(GX, GZ);
 const mNisan = new THREE.MeshStandardMaterial({color: C('#8f8b7e'), roughness: .95, map: texTanah, bumpMap: texTanah, bumpScale: .6});
@@ -562,20 +563,20 @@ const MAKAM = new THREE.Group(); MAKAM.position.set(GX, GY, GZ); MAKAM.rotation.
 tambah(new THREE.BoxGeometry(1.5, .45, 3.0), mBatu, 0, .22, 0, MAKAM); tambah(new THREE.BoxGeometry(1.1, .2, 2.6), mBatu, 0, .52, 0, MAKAM);
 for (const z of [-1.05, 1.05]) { const g = new THREE.CylinderGeometry(.16, .26, z < 0 ? 1.05 : .8, 4); g.rotateY(Math.PI / 4); const n = tambah(g, mNisan, 0, .62 + (z < 0 ? .52 : .4), z, MAKAM); n.scale.z = .45;
   tambah(new THREE.SphereGeometry(.17, 10, 8), mNisan, 0, .62 + (z < 0 ? 1.08 : .84), z, MAKAM); }
-{ const r = rng(9); for (let i = 0; i < 44; i++) { const u = i / 44 * 10.4, b = new THREE.Mesh(batuG, mBatuKali); let x, z;
+{ const r = rng(9); for (let i = 0; i < 44; i++) { const u = i / 44 * 10.4, b = new THREE.Mesh(batuG, mBatu); let x, z;
     if (u < 3.6) { x = -1.8 + u; z = -1.9; } else if (u < 5.2) { x = 1.8; z = -1.9 + (u - 3.6) * 2.4; } else if (u < 8.8) { x = 1.8 - (u - 5.2); z = 1.9; } else { x = -1.8; z = 1.9 - (u - 8.8) * 2.4; }
     b.position.set(x, .15, z); b.scale.setScalar(.45 + r() * .2); b.rotation.y = r() * 6; b.castShadow = b.receiveShadow = true; MAKAM.add(b); } }
 const OVC = $('#ov'); OVC.width = W; OVC.height = H; const OV = OVC.getContext('2d');
 const KUNCI_ADEGAN = [[0, [GX - 9, GY + 1.3, GZ + 9], [GX, GY + .9, GZ]], [MOMEN.tapi - .3, [GX - 6, GY + 2.2, GZ + 6.5], [GX, GY + 1, GZ]],
   [MOMEN.tallo + .4, [GX + 6, GY + 12, GZ + 14], [GX - 60, GY + 4, GZ - 60]], [MOMEN.murid - .2, [GX + 5, GY + 9, GZ + 11], [GX - 20, GY, GZ - 16]], [MOMEN.DUR, [GX + 4, GY + 6, GZ + 8.5], [GX, GY + .5, GZ]]];
 Object.assign(GRADE, {fokus: [GX, GY + 1, GZ]});
-const L_MAKAM = lbl('diyakini: makam Datuk ri Bandang', 140, -300, 52), L_TALLO = lbl('Tallo, Makassar?', -150, -150, 64), L_MURID = lbl('makam muridnya?', 150, -260);
+const L_MAKAM = lbl('makam Datuk ri Bandang?', 140, -300, 50), L_TALLO = lbl('Tallo, Makassar?', -150, -150, 64), L_MURID = lbl('makam muridnya?', 150, -260);
 function ekstra(t) {}
-function teks(t) { subLatar(t); OV.clearRect(0, 0, W, H);
+function teks(t) { subLatar(t); OV.clearRect(0, 0, W, H); taruh('#kick1', AMAN.atas + 30); $('#kick1').style.opacity = sstep(MOMEN.makam, MOMEN.makam + .5, t) * (1 - sstep(MOMEN.tapi - .3, MOMEN.tapi + .2, t));
   const [mx, my] = proyeksi(GX, GY + 1.5, GZ); L_MAKAM.atur(t, MOMEN.makam + .3, MOMEN.tapi + .2, mx, my); L_MURID.atur(t, MOMEN.murid + .2, MOMEN.DUR - .4, mx, my);
   // garis putus-putus ke arah Tallo (barat laut, jauh di luar bingkai)
   const k = E.io(seg(t, MOMEN.tallo - .4, MOMEN.tallo + 1.6)), hilang = 1 - sstep(MOMEN.murid - .6, MOMEN.murid, t);
-  if (k > 0 && hilang > 0) { const [ax, ay] = proyeksi(GX, GY + 1.2, GZ); let [bx, by] = proyeksi(GX - 2600, Y_LAUT + 30, GZ - 2600); bx = clamp(bx, AMAN.kiri + 80, AMAN.kanan - 80); by = clamp(by, AMAN.atas + 300, AMAN.bawah - 400);
+  if (k > 0 && hilang > 0) { const [ax, ay] = proyeksi(GX, GY + 1.2, GZ); const bx = AMAN.kiri + 190, by = AMAN.atas + 430;
     const cx = (ax + bx) / 2, cy = Math.min(ay, by) - 220; OV.save(); OV.globalAlpha = hilang; OV.lineCap = 'round'; OV.beginPath(); const N = 60;
     for (let i = 0; i <= N * k; i++) { const u = i / N, x = (1 - u) * (1 - u) * ax + 2 * u * (1 - u) * cx + u * u * bx, y = (1 - u) * (1 - u) * ay + 2 * u * (1 - u) * cy + u * u * by; i ? OV.lineTo(x, y) : OV.moveTo(x, y); }
     OV.strokeStyle = 'rgba(255,205,120,.35)'; OV.lineWidth = 12; OV.stroke(); OV.setLineDash([20, 18]); OV.lineDashOffset = -t * 50; OV.strokeStyle = '#FFF1CF'; OV.lineWidth = 4; OV.stroke(); OV.restore();

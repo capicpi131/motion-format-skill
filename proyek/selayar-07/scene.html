@@ -10,11 +10,11 @@
 #ov{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 .selubung{position:absolute;left:-140px;width:1360px;height:560px;pointer-events:none;z-index:5;opacity:0;
   background:radial-gradient(ellipse 50% 44% at 50% 50%,rgba(7,11,18,.62),rgba(7,11,18,0) 100%)}
-.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;
+.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;font-variant-numeric:lining-nums;
   font:700 230px/1 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.08em;
   text-shadow:0 4px 4px rgba(6,9,15,.85),0 0 34px rgba(6,9,15,.7),0 0 90px rgba(255,180,110,.28)}
 .judul small{display:block;margin-top:18px;font:600 50px/1.15 'Cormorant Garamond',serif;letter-spacing:.3em;color:#F6C27C}
-.kartu{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
+.kartu{font-variant-numeric:lining-nums;position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
   font:700 96px/1.02 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.06em;
   text-shadow:0 3px 3px rgba(6,9,15,.85),0 0 30px rgba(6,9,15,.75)}
 .kartu small{display:block;margin-top:22px;font:600 44px/1.25 'Cormorant Garamond',serif;letter-spacing:.24em;color:#F6C27C}
@@ -436,26 +436,26 @@ const GRADE = {ex: 1.15, tilt: .3, bl: .55, ry: 1, hangat: .5, sat: 1.04, fokus:
 let GELAP = t => 1 - sstep(0, .3, t) * (1 - sstep(MOMEN.DUR - .4, MOMEN.DUR, t));
 const H0 = Hh(0, 0);
 
-MASJID.visible = false; PERAHU.forEach(p => p.visible = false);
+MASJID.visible = false; PERAHU.forEach(p => p.visible = false); KELAPA.forEach(k => { if (Math.abs(k.x) < 26 && Math.abs(k.z) < 26) k.s = .0001; });
 const IST = istana(0, -1, 15, 9, 2.9);
 matahari.intensity = 1.1; isi.intensity = .25; UK.uKd.value = .0011; UK.uKh.value = 22;
 Object.assign(GRADE, {ex: 1.35, bl: 1.0, hangat: .2, sat: .95, ry: 0, fokus: [0, H0 + 4, 2]});
-const lampuI = new THREE.PointLight(C('#FFA24A'), 3.2, 46, 2); lampuI.position.set(0, H0 + 4.5, 6); S.add(lampuI);
+const lampuI = new THREE.PointLight(C('#FFA24A'), 1.6, 30, 2); lampuI.position.set(2, H0 + 3.6, 8); S.add(lampuI);
 const ULAMA = sosok(3.6, 8.2, '#d8cfbd', '#f2ede2'), RAJA = sosok(1.8, 8.6, '#5a1a14', '#c9a24a', 1.03); ULAMA.rotation.y = -1.9; RAJA.rotation.y = 1.4;
 // kampung: rumah tambahan supaya cahaya punya tujuan
 const RUMAH2 = []; { const r = rng(77); for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = 22 + r() * 70, x = Math.cos(a) * d, z = Math.sin(a) * d; if (Hh(x, z) < Y_LAUT + 4 || (x < -10 && z > 0 && d < 50)) continue; RUMAH2.push({x, z, r: r() * 6}); } }
 const rumah2 = new THREE.InstancedMesh(rumahG, rumah.material, RUMAH2.length); RUMAH2.forEach((h, i) => { _o.position.set(h.x, Hh(h.x, h.z), h.z); _o.rotation.set(0, h.r, 0); _o.scale.setScalar(.95); _o.updateMatrix(); rumah2.setMatrixAt(i, _o.matrix); });
 rumah2.castShadow = rumah2.receiveShadow = true; S.add(rumah2);
 const SEMUA = RUMAH.concat(RUMAH2).map(h => ({x: h.x, z: h.z, y: Hh(h.x, h.z) + 3.1, d: Math.hypot(h.x, h.z + 1)}));
-SEMUA.forEach(h => { h.sp = kilau('#FFB060', 9); h.sp.position.set(h.x, h.y, h.z); h.on = 0; });
+SEMUA.forEach(h => { h.sp = kilau('#FFB060', 4.2); h.sp.position.set(h.x, h.y, h.z); h.on = 0; });
 const dMax = Math.max(...SEMUA.map(h => h.d)); SEMUA.forEach(h => h.on = MOMEN.sebar + .2 + (h.d / dMax) * (MOMEN.DUR - MOMEN.sebar - 1.4));
-const kI = kilau('#FFC070', 16); kI.position.set(0, H0 + 5.2, 4);
-const MOTE = Array.from({length: 120}, (_, i) => ({h: SEMUA[i % SEMUA.length], o: hash(i) * .5, sp: kilau('#FFD9A0', 1.6)}));
+const kI = kilau('#FFC070', 3.5); kI.position.set(IST.userData.tangga[0], H0 + 3.4, 4.6);
+const MOTE = Array.from({length: 120}, (_, i) => ({h: SEMUA[i % SEMUA.length], o: hash(i) * .5, sp: kilau('#FFD9A0', 1.1)}));
 const KUNCI_ADEGAN = [[0, [6, H0 + 2.6, 20], [1, H0 + 4.4, 4]], [MOMEN.raja, [5, H0 + 2.6, 15.5], [2, H0 + 2.4, 8.2]], [MOMEN.setelah + .6, [10, H0 + 9, 30], [0, H0 + 3, 0]],
   [MOMEN.sebar + 2, [24, H0 + 30, 62], [0, H0, -4]], [MOMEN.DUR, [34, H0 + 52, 92], [0, H0 - 4, -10]]];
 const L_RAJA = lbl('Pangali Patta Raja', -150, -250);
-function ekstra(t) { kI.material.opacity = .85 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1); lampuI.intensity = 3.2 + .3 * Math.sin(t * 6.3);
-  SEMUA.forEach((h, i) => { const k = sstep(h.on, h.on + .6, t); h.sp.material.opacity = k * (.8 + .15 * Math.sin(t * 6 + i)); h.sp.visible = k > .01; });
+function ekstra(t) { kI.material.opacity = .6 + .08 * Math.sin(t * 7) * Math.sin(t * 3.1); lampuI.intensity = 1.6 + .15 * Math.sin(t * 6.3);
+  SEMUA.forEach((h, i) => { const k = sstep(h.on, h.on + .6, t); h.sp.material.opacity = k * (.55 + .1 * Math.sin(t * 6 + i)); h.sp.visible = k > .01; });
   MOTE.forEach((m, i) => { const f = seg(t, m.h.on - 1.3 - m.o * .4, m.h.on + .05 - m.o * .4); m.sp.visible = f > 0 && f < 1;
     if (m.sp.visible) { const s = E.io(f); m.sp.position.set(lerp(0, m.h.x, s), lerp(H0 + 5, m.h.y, s) + Math.sin(Math.PI * s) * (6 + m.h.d * .12), lerp(3, m.h.z, s)); m.sp.material.opacity = Math.sin(Math.PI * f) * .9; } }); }
 function teks(t) { subLatar(t); taruh('#kick1', AMAN.atas + 30);

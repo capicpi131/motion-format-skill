@@ -18,11 +18,11 @@
 #ov{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 .selubung{position:absolute;left:-140px;width:1360px;height:560px;pointer-events:none;z-index:5;opacity:0;
   background:radial-gradient(ellipse 50% 44% at 50% 50%,rgba(7,11,18,.62),rgba(7,11,18,0) 100%)}
-.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;
+.judul{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 150px 0 70px;font-variant-numeric:lining-nums;
   font:700 230px/1 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.08em;
   text-shadow:0 4px 4px rgba(6,9,15,.85),0 0 34px rgba(6,9,15,.7),0 0 90px rgba(255,180,110,.28)}
 .judul small{display:block;margin-top:18px;font:600 50px/1.15 'Cormorant Garamond',serif;letter-spacing:.3em;color:#F6C27C}
-.kartu{position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
+.kartu{font-variant-numeric:lining-nums;position:absolute;left:0;width:100%;text-align:center;z-index:6;opacity:0;padding:0 110px;
   font:700 96px/1.02 'Cormorant Garamond',serif;color:#FFF1DA;letter-spacing:.06em;
   text-shadow:0 3px 3px rgba(6,9,15,.85),0 0 30px rgba(6,9,15,.75)}
 .kartu small{display:block;margin-top:22px;font:600 44px/1.25 'Cormorant Garamond',serif;letter-spacing:.24em;color:#F6C27C}
@@ -555,7 +555,7 @@ const GRADE = {ex: 1.15, tilt: .3, bl: .55, ry: 1, hangat: .5, sat: 1.04, fokus:
 let GELAP = t => 1 - sstep(0, .3, t) * (1 - sstep(MOMEN.DUR - .4, MOMEN.DUR, t));
 const H0 = Hh(0, 0);
 
-MASJID.visible = false; PERAHU.forEach(p => p.visible = false);
+MASJID.visible = false; PERAHU.forEach(p => p.visible = false); KELAPA.forEach(k => { if (Math.abs(k.x) < 30 && Math.abs(k.z) < 30) k.s = .0001; });
 const IST = istana(0, -2, 19, 10, 3.2);
 const ULAMA = sosok(5.5, 9.5, '#d8cfbd', '#f2ede2'), PENGAWAL = sosok(3.4, 7.0, '#3a1e18', '#7a1f1a');
 ULAMA.rotation.y = Math.PI * .85; PENGAWAL.rotation.y = -Math.PI * .2;
