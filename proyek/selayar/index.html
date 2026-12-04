@@ -147,11 +147,12 @@ function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEa
 
 /* ============ [0] NASKAH & WAKTU ============ */
 const KATA = [
-  {w:'Tahun',t0:.6,t1:.95},{w:'1605,',t0:1.0,t1:1.9},
-  {w:'seorang',t0:2.5,t1:2.9},{w:'ulama',t0:2.95,t1:3.4},{w:'datang',t0:3.55,t1:3.9},{w:'dari',t0:3.95,t1:4.1},{w:'laut,',t0:4.15,t1:4.7},
-  {w:'singgah',t0:5.3,t1:5.8},{w:'di',t0:5.85,t1:5.95},{w:'Selayar.',t0:6.0,t1:6.8}];
+  {w:'Tahun',t0:.6,t1:.95},{w:'1605.',t0:1.0,t1:1.9},
+  {w:'Seorang',t0:2.5,t1:2.9},{w:'ulama',t0:2.95,t1:3.4},{w:'datang',t0:3.5,t1:3.8},{w:'dari',t0:3.85,t1:4.0},{w:'laut,',t0:4.05,t1:4.6},
+  {w:'singgah',t0:5.1,t1:5.55},{w:'di',t0:5.6,t1:5.7},{w:'sebuah',t0:5.75,t1:6.05},{w:'pulau',t0:6.1,t1:6.4},
+  {w:'di',t0:6.45,t1:6.52},{w:'selatan',t0:6.55,t1:6.95},{w:'Sulawesi:',t0:7.0,t1:7.6},{w:'Selayar.',t0:8.0,t1:8.7}];
 const kt = w => KATA.find(k => k.w.toLowerCase().startsWith(w)).t0;
-const MOMEN = { judulMasuk: .45, judulKeluar: kt('seorang') - .1, label: kt('singgah') + .2, DUR: 8.8 };
+const MOMEN = { judulMasuk: .45, judulKeluar: kt('seorang') - .1, laut: kt('laut'), label: kt('selayar') - .2, DUR: 10.2 };
 
 /* ============ [1] PALET & FONT ============ */
 const C = h => new THREE.Color(h).convertSRGBToLinear(), V3 = (x, y, z) => new THREE.Vector3(x, y, z), DEG = Math.PI / 180;
@@ -203,7 +204,7 @@ function blur2(a, b, s) { const w = a.width, h = a.height; pBlur.uniforms.t.valu
 /* ============ [3] KABUT & LANGIT ============
    Kabut tinggi: makin rendah makin pekat, warnanya menghangat ke arah matahari. Dipasang dengan menambal
    chunk fog bawaan three.js, jadi SEMUA MeshStandardMaterial ikut (lihat kabutkan() di akhir [11]). */
-const UK = {uSun: {value: ARAH_MATAHARI}, uKw: {value: C(PAL.kabut)}, uKs: {value: C(PAL.kabutMatahari).multiplyScalar(.9)}, uKd: {value: .0009}, uKh: {value: 30}};
+const UK = {uSun: {value: ARAH_MATAHARI}, uKw: {value: C(PAL.kabut)}, uKs: {value: C(PAL.kabutMatahari).multiplyScalar(.9)}, uKd: {value: .0006}, uKh: {value: 30}};
 const GLSL_KABUT = `uniform vec3 uSun,uKw,uKs;uniform float uKd,uKh;
 vec3 kabut(vec3 col,vec3 rel){float D=length(rel);vec3 dr=rel/max(D,1e-3);float hb=1./uKh;float kk=dr.y*hb*D;
  float hf=abs(kk)>1e-3?(1.-exp(-kk))/kk:1.;float a=uKd*exp(-max(cameraPosition.y,0.)*hb)*D*hf;
@@ -362,7 +363,7 @@ const BATU = []; {
     const y = Hh(x, z); if (y < Y_LAUT + 3) continue; for (let k = 0; k < 2 + (R() < .4 ? 1 : 0); k++) BATU.push([x + (R() - .5) * .8, y + .2 + k * .3, z + (R() - .5) * .8, .5 + R() * .6, R() * 6, .25]); } }
 const batuInst = new THREE.InstancedMesh(batuG, mBatuKali, BATU.length), _o = new THREE.Object3D(), _c = new THREE.Color();
 BATU.forEach(([x, y, z, s, r], i) => { _o.position.set(x, y, z); _o.rotation.set(R() * .3, r, R() * .3); _o.scale.setScalar(s); _o.updateMatrix(); batuInst.setMatrixAt(i, _o.matrix);
-  batuInst.setColorAt(i, _c.setHSL(.09 + R() * .03, .07 + R() * .08, .3 + R() * .16)); });
+  batuInst.setColorAt(i, _c.setHSL(.08 + R() * .03, .08 + R() * .08, .2 + R() * .12)); });
 batuInst.castShadow = batuInst.receiveShadow = true; S.add(batuInst);
 
 /* ============ [6] ELEMEN BERULANG ============ */
@@ -447,7 +448,7 @@ for (let i = 0; i < NKB; i++) { const lapis = i < 20 ? 0 : i < 50 ? 1 : 2; let x
   if (lapis === 0) { x = -70 + R() * 130; z = -40 + R() * 100; s = 14 + R() * 20; y = Hh(x, z) + s * .1; }                 // depan: kabut pagi rendah di dataran (lewat kamera)
   else if (lapis === 1) { const d = 90 + R() * 160, w = (R() - .5) * 260; x = d * .7071 + w * .7071; z = -d * .7071 + w * .7071; s = 40 + R() * 50; y = Math.max(Hh(x, z), Y_LAUT) + s * .18 + 4; }   // lembah antara bukit & laut
   else { const d = 330 + R() * 900, w = (R() - .5) * 1200; x = d * .7071 + w * .7071; z = -d * .7071 + w * .7071; s = 110 + R() * 150; y = Y_LAUT + s * .12; }                    // cakrawala di atas laut
-  kbA.set([x, y, z, s], i * 4); kbB.set([R() * 6.28, (R() - .5) * .25, .6 + R() * 1.6, (lapis === 0 ? .3 : lapis === 1 ? .4 : .55) * (.6 + R() * .5)], i * 4); }
+  kbA.set([x, y, z, s], i * 4); kbB.set([R() * 6.28, (R() - .5) * .25, .6 + R() * 1.6, (lapis === 0 ? .3 : lapis === 1 ? .2 : .16) * (.6 + R() * .5)], i * 4); }
 kbG.setAttribute('aP', new THREE.InstancedBufferAttribute(kbA, 4)); kbG.setAttribute('aB', new THREE.InstancedBufferAttribute(kbB, 4)); kbG.instanceCount = NKB;
 const kabutM = new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: Object.assign({tA: {value: asapTex}}, UK, UL),
   vertexShader: `attribute vec4 aP,aB;uniform float uT;varying vec2 vUv;varying vec3 vRel;varying float vA,vY;
@@ -467,7 +468,7 @@ const kabutMesh = new THREE.Mesh(kbG, kabutM); kabutMesh.frustumCulled = false; 
 
 /* ============ [9] KAMERA ============
    Hook rendah di rumput (lapisan depan) dekat masjid → pelan menyusur → crane naik & mundur sampai masjid UTUH dengan laut di cakrawala. */
-const KUNCI = [[0, [-24, 1.6, 26], [8, 6, -4]], [2.4, [-17, 2.5, 30], [7, 6.5, -5]], [5.6, [-26, 17, 29], [9, 5.5, -6]], [7.4, [-28, 19, 31], [10, 5, -7]], [MOMEN.DUR, [-30, 20.5, 33], [10, 4.5, -8]]];
+const KUNCI = [[0, [-24, 1.6, 26], [8, 6, -4]], [2.4, [-17, 2.5, 30], [7, 6.5, -5]], [5.2, [-24, 17, 30], [40, 0, -40]], [7.6, [-28, 21, 34], [60, -4, -60]], [MOMEN.DUR, [-31, 23, 37], [70, -6, -70]]];
 function catmull(a, b, c, d, k) { return b.map((_, i) => .5 * (2 * b[i] + (c[i] - a[i]) * k + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * k * k + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * k * k * k)); }
 function jalur(t, idx) { const n = KUNCI.length; let i = 0; while (i < n - 2 && t > KUNCI[i + 1][0]) i++;
   const k = E.s(clamp((t - KUNCI[i][0]) / (KUNCI[i + 1][0] - KUNCI[i][0]))), g = j => KUNCI[clamp(j, 0, n - 1)][idx];
@@ -478,8 +479,9 @@ function kamera(t) { const p = jalur(t, 1), s = jalur(t, 2);
 
 /* ============ [10] TEKS ============ */
 const proyeksi = (x, y, z) => { const v = V3(x, y, z).project(cam); return [(v.x * .5 + .5) * W, (-v.y * .5 + .5) * H, v.z < 1]; };
-const L_MASJID = label({dx: 190, dy: -230, teks: 'Gantarang', warna: PAL.label, font: `'${FONT.judul}'`, ukuran: 72, tebal: 700});
-const subY = H * .74;
+const L_PERAHU = label({dx: -170, dy: -200, teks: 'dari laut', warna: PAL.label, font: `'${FONT.judul}'`, ukuran: 64, tebal: 600});
+const L_MASJID = label({dx: 190, dy: -230, teks: 'Selayar', warna: PAL.label, font: `'${FONT.judul}'`, ukuran: 72, tebal: 700});
+const subY = Math.min(H * .83, AMAN.bawah - 70);
 
 /* ============ [11] SCENE ============ */
 const _m4 = new THREE.Object3D();
@@ -516,6 +518,7 @@ function gambar(t) {
   const aJ = seg(t, MOMEN.judulMasuk, MOMEN.judulMasuk + .5) * (1 - seg(t, MOMEN.judulKeluar, MOMEN.judulKeluar + .5));
   Object.assign($('#vJudul').style, {top: (AMAN.atas - 60) + 'px', opacity: aJ});
   const [mx, my] = proyeksi(0, 11.5, 0); L_MASJID.atur(t, MOMEN.label, MOMEN.DUR - .4, mx, my);
+  const pp = PERAHU[0].position, [px, py] = proyeksi(pp.x, pp.y + 22, pp.z); L_PERAHU.atur(t, MOMEN.laut + .3, MOMEN.label - .5, px, py);
   Object.assign($('#vSub').style, {top: (subY - 280) + 'px', opacity: t > .5 && t < MOMEN.DUR - .4 ? 1 : 0});
 }
 
@@ -524,7 +527,7 @@ S.traverse(o => { if (o.material) [].concat(o.material).forEach(kabutkan); });  
 const SCENE = {
   dur: MOMEN.DUR,
   kata: KATA,
-  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['1605', 'ulama', 'selayar'],
+  sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['1605', 'ulama', 'laut', 'selayar'],
         y: () => ({x: W / 2, y: subY})},
   audio: {vo: [], sfx: [], music: null},
   muat: () => Promise.all([document.fonts.load(`700 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`)]),
