@@ -29,13 +29,13 @@
    ===================================================================================== */
 
 /* ============ [0] NASKAH & WAKTU ============ */
-const KATA = [
-  {w:'Tahun',t0:.6,t1:.95},{w:'1605.',t0:1.0,t1:1.9},
-  {w:'Seorang',t0:2.5,t1:2.9},{w:'ulama',t0:2.95,t1:3.4},{w:'datang',t0:3.5,t1:3.8},{w:'dari',t0:3.85,t1:4.0},{w:'laut,',t0:4.05,t1:4.6},
-  {w:'singgah',t0:5.1,t1:5.55},{w:'di',t0:5.6,t1:5.7},{w:'sebuah',t0:5.75,t1:6.05},{w:'pulau',t0:6.1,t1:6.4},
-  {w:'di',t0:6.45,t1:6.52},{w:'selatan',t0:6.55,t1:6.95},{w:'Sulawesi:',t0:7.0,t1:7.6},{w:'Selayar.',t0:8.0,t1:8.7}];
+const KATA = [   // waktu asli dari VO ElevenLabs (Basyar, eleven_v4) — vo-01.mp3 mulai 0,4 dtk
+  {w:'Tahun',t0:0.48,t1:0.80},{w:'1605.',t0:0.88,t1:2.36},
+  {w:'Seorang',t0:3.36,t1:3.76},{w:'ulama',t0:3.84,t1:4.24},{w:'datang',t0:4.32,t1:4.72},{w:'dari',t0:4.76,t1:4.88},{w:'laut,',t0:4.96,t1:5.76},
+  {w:'singgah',t0:5.84,t1:6.24},{w:'di',t0:6.32,t1:6.40},{w:'sebuah',t0:6.48,t1:6.72},{w:'pulau',t0:6.80,t1:7.20},
+  {w:'di',t0:7.24,t1:7.28},{w:'selatan',t0:7.36,t1:7.68},{w:'Sulawesi:',t0:7.76,t1:8.40},{w:'Selayar.',t0:9.04,t1:10.00}];
 const kt = w => KATA.find(k => k.w.toLowerCase().startsWith(w)).t0;
-const MOMEN = { judulMasuk: .45, judulKeluar: kt('seorang') - .1, laut: kt('laut'), label: kt('selayar') - .2, DUR: 10.2 };
+const MOMEN = { judulMasuk: .2, judulKeluar: kt('seorang') - .1, laut: kt('laut'), label: kt('selayar') - .2, DUR: 11.2 };
 
 /* ============ [1] PALET & FONT ============ */
 const C = h => new THREE.Color(h).convertSRGBToLinear(), V3 = (x, y, z) => new THREE.Vector3(x, y, z), DEG = Math.PI / 180;
@@ -412,7 +412,7 @@ const SCENE = {
   kata: KATA,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['1605', 'ulama', 'laut', 'selayar'],
         y: () => ({x: W / 2, y: subY})},
-  audio: {vo: [], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo-01.mp3', at: .4, teks: 'Tahun seribu enam ratus lima. Seorang ulama datang dari laut, singgah di sebuah pulau di selatan Sulawesi: Selayar.'}], sfx: [], music: null},
   muat: () => Promise.all([document.fonts.load(`700 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`)]),
   build(tl) { grainOn(.06); wIn(tl, $('#tJudul'), MOMEN.judulMasuk, {st: .1, b: 16, d: .9}); wOut(tl, $('#tJudul'), MOMEN.judulKeluar); },
   frame(t) { gambar(t); }
