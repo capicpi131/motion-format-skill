@@ -290,7 +290,7 @@ function kameraGenderang(t) { const u = seg(t, MOMEN.drum, MOMEN.DUR), k = E.out
 
 /* ---------------- [F] KAMERA PETA ---------------- */
 // [t, lon, lat, jarak, arah°, miring°]
-const KM = [[0, 112.4, -5.5, 5.5, 72, 62], [MOMEN.dua + .5, 115.5, -5.6, 8, 64, 62], [MOMEN.feb, 119.6, -5.2, 10, 25, 64], [MOMEN.luwu + .9, 120.3, -3.7, 7.5, 5, 70], [MOMEN.sep + .3, 120.2, -4.8, 9.5, -10, 72], [MOMEN.gowa + 1, 119.6, -5.25, 6.5, -15, 74], [MOMEN.DUR, 119.8, -5.5, 8.5, -5, 76]];
+const KM = [[0, 111.0, -5.5, 5, 72, 60], [MOMEN.dua + .5, 113.4, -5.6, 7, 66, 62], [MOMEN.feb, 119.6, -5.2, 10, 25, 64], [MOMEN.luwu + .9, 120.3, -3.7, 7.5, 5, 70], [MOMEN.sep + .3, 120.2, -4.8, 9.5, -10, 72], [MOMEN.gowa + 1, 119.6, -5.25, 6.5, -15, 74], [MOMEN.DUR, 119.8, -5.5, 8.5, -5, 76]];
 function kurva(K, t) {   // Catmull-Rom pada nilai kunci, waktu tidak seragam -> selalu mulus, tidak berhenti di kunci
   if (t <= K[0][0]) return K[0].slice(1); if (t >= K[K.length - 1][0]) return K[K.length - 1].slice(1);
   let i = 0; while (K[i + 1][0] < t) i++; const a = K[Math.max(0, i - 1)], b = K[i], c = K[i + 1], d = K[Math.min(K.length - 1, i + 2)], u = (t - b[0]) / (c[0] - b[0]);

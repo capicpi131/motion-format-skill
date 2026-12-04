@@ -469,8 +469,8 @@ function tempel2(el, lon, lat, t, a, b, c, dy) { const k1 = E.out(seg(t, a, a + 
 function gambarAdegan(t) {
   B3.forEach((o, i) => { gambarRute(o.b, E.io(seg(t, o.m + .4, o.m + 2.2)), t, .5, .9); });
   cahaya(...SEL, t, sstep(.3, 1, t), 26);
-  B3.forEach((o, i) => { cahaya(...o.p, t + i, sstep(o.m - .1, o.m + .5, t), 22); tempel2($(o.el), ...o.p, t, o.m, (B3[i + 1] ? B3[i + 1].m : AKHIR3) - .3, AKHIR3, o.dy); });
-  tempel2($('#pSel'), SEL[0], SEL[1], t, .6, MOMEN.ternate - .3, AKHIR3, 90);
+  B3.forEach((o, i) => { cahaya(...o.p, t + i, sstep(o.m - .1, o.m + .5, t), 22); tempel2($(o.el), ...o.p, t, o.m, (B3[i + 1] ? B3[i + 1].m : AKHIR3) - .3, i < 2 ? AKHIR3 : 999, o.dy); });
+  tempel2($('#pSel'), SEL[0], SEL[1], t, .6, MOMEN.ternate - .3, 999, 90);
 }
 const SCENE = {
   dur: MOMEN.DUR, kata: KATA,

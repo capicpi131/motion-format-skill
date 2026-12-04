@@ -458,10 +458,10 @@ const ROMB = [sosok(0, 0, '#d8cfbd', '#f2ede2'), sosok(0, 0, '#6b5a44', '#e9e2d2
 const jalanDi = u => { const f = clamp(u) * (JALAN.length - 1), i = Math.min(JALAN.length - 2, f | 0), k = f - i, a = JALAN[i], b = JALAN[i + 1]; return [lerp(a[0], b[0], k), lerp(a[2], b[2], k), Math.atan2(b[0] - a[0], b[2] - a[2])]; };
 const uAt = t => E.io(seg(t, MOMEN.babaere - 1.2, MOMEN.DUR)) * .62;
 const ikut = (t, bel, sam, nai) => { const [x, z] = jalanDi(uAt(t)), d = (x - z) * DGX, w = (x + z) * DGX; return [dg(d + bel, w + sam, nai), [x, Hh(x, z) + 1.4, z]]; };
-const KUNCI_ADEGAN = [[0, dg(DP + 70, 34, 18), dg(DP - 18, 0, 5)], [MOMEN.babaere - .4, ...ikut(MOMEN.babaere - .4, 26, 16, 8)], [MOMEN.mendaki + .5, ...ikut(MOMEN.mendaki + .5, 18, 12, 7)],
+const KUNCI_ADEGAN = [[0, dg(DP + 70, 34, 18), dg(DP - 18, 0, 5)], [MOMEN.babaere - .4, ...ikut(MOMEN.babaere - .4, 44, 30, 13)], [MOMEN.mendaki + .5, ...ikut(MOMEN.mendaki + .5, 24, 18, 9)],
   [MOMEN.gantarang + .6, dg(92, 26, 22), dg(30, 0, 4)], [MOMEN.DUR, dg(84, 30, 34), dg(10, 0, 2)]];
 Object.assign(GRADE, {fokus: dg(DP - 6, 0, 3)});
-const L_PANTAI = lbl('Pantai Babaere', 150, -240), L_KAMPUNG = lbl('Gantarang Lalang Bata', -160, -260);
+const L_PANTAI = lbl('Pantai Babaere', -150, -420), L_KAMPUNG = lbl('Gantarang Lalang Bata', -160, -260);
 function ekstra(t) { const u = uAt(t);
   ROMB.forEach((o, i) => { const [x, z, a] = jalanDi(u - i * .02); o.position.set(x, Hh(x, z), z); o.rotation.y = a; o.position.y += Math.abs(Math.sin(t * 5 + i)) * .04; });
   LABUH.position.y = Y_LAUT + .15 * Math.sin(t * .8); const q = jalanDi(u); GRADE.fokus = [q[0], Hh(q[0], q[1]) + 2, q[1]]; }
