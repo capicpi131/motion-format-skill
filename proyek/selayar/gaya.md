@@ -1,0 +1,11 @@
+# gaya.md — Selayar 1605 (Sejarah 3D Sinematik, Set B fajar)
+- Gaya: Sejarah 3D Sinematik, varian fajar berkabut di bukit (Set B: batu → langit hangat). 9:16, 45 dtk.
+- Palet: langit #27406A→#F2B07A, kabut #C2AFA6, batu #D9C3A0, ijuk #2B2118, rumput #4E6B34, aksen #F0B35A, laut #0B2433/#2C6A6E.
+- Font: Cormorant Garamond 700 (judul/label) + Figtree 800 (subtitle). Belum dipakai seri lain.
+- Kamera: perspektif FOV 50; hook rendah di rumput → menyusur → crane naik/mundur sampai masjid utuh. Goyang genggam halus.
+- Cahaya: matahari rendah dari tenggara (satu arah), isi dingin dari sisi gelap; kabut pagi berlapis 3.
+- Tekstur: dinding batu kali, atap tumpang berijuk, kelapa, rumah panggung, benteng batu; tilt-shift rendah (.3) supaya tidak seperti miniatur.
+- Subtitle: per kata, 60 px, posisi 74% tinggi, kata kunci aksen emas.
+- Tanda tangan gerak: kamera naik pelan dari rumput ke atas bukit; tiap adegan berikutnya menutup dengan dip ke gelap.
+- Beda dari video lain: lanskap darat berkabut + judul tahun serif tipis; bukan kapal/laut.
+- Catatan kejujuran: bentuk masjid & kampung adalah REKONSTRUKSI ARTISTIK (atap ijuk sesuai tutur warga; sekarang atap seng).
