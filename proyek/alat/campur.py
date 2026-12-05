@@ -9,7 +9,7 @@ for nama in sys.argv[1:]:
     p = mf.proyek_dari(nama)
     ff = mf.cari_ffmpeg()
     html = mf.rakit(p)
-    hal = mf.Halaman(html, 80)
+    hal = mf.Halaman(html, "")
     try:
         dur, plan = float(hal.info['d']), hal.info.get('a')
     finally:

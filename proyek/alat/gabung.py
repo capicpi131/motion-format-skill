@@ -17,7 +17,7 @@ tmp = pathlib.Path(tempfile.mkdtemp(prefix='gabung-'))
 durs, suara = [], []
 for n in ADEGAN:
     p = mf.proyek_dari(n)
-    hal = mf.Halaman(mf.rakit(p), 80)
+    hal = mf.Halaman(mf.rakit(p), "")
     try:
         d, plan = float(hal.info['d']), dict(hal.info.get('a') or {})
     finally:
