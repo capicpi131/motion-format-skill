@@ -13,7 +13,7 @@ Satu adegan = satu ide. Perkiraan ±2,6 kata/detik; waktu final mengikuti suara.
 | 7 | Kamera mundur, dua rute menyala bersamaan menuju Selayar. Pesawat dan feri tiba bersamaan | Cepat atau seru, dua-duanya sampai di Selayar. | 54–58 dtk |
 | 8 | Penutup: judul "SELAYAR" dengan ombak, cahaya pagi. Teks "Selamat datang!" | Selamat datang di Selayar! | 58–60 dtk |
 
-Hitungan: ±160 kata, ±1.020 karakter, kira-kira 1.000 kredit ElevenLabs untuk VO. Efek suara dihitung terpisah.
+Hitungan: 119 kata, 760 karakter, kira-kira 760 kredit ElevenLabs untuk VO. Bicara murni ±46 detik; sisa ±14 detik untuk jeda, efek suara, dan momen visual. Efek suara dihitung terpisah.
 
 ## Efek suara (ElevenLabs, pelan, di jeda VO)
 - Adegan 1: whoosh lembut saat menembus awan; "ting" kecil saat angka 50 muncul
