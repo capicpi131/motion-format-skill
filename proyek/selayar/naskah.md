@@ -1,6 +1,6 @@
 # Naskah: Cara ke Selayar (60 detik, 16:9, gaya A Atlas Pagi, VO hangat ceria)
-Suara: Dewi - Indonesian, Soft & Friendly (VQU5UMjP31Pa3I7cC5Ah) · model eleven_v4 · bahasa Indonesia · flow ElevenLabs gMvc7BeTEAdl2IBSfYH1
-Tes adegan 1: 6,16 dtk, 106 kredit. Teks yang dibacakan: "[excited] Selayar, pulau di ujung selatan Sulawesi. [warmly] Dari Makassar, cuma lima puluh menit terbang!"
+Suara: Citra – The Warmth in Every Word (RbNgJzKAV7jpYJNtCBpj) · model eleven_v4 · bahasa Indonesia · flow ElevenLabs gMvc7BeTEAdl2IBSfYH1
+Klip VO adegan 1–8 sudah dibuat (1 variasi per adegan), durasi tiap klip dan waktu kata ada di assets/audio/waktu-vo.json. Total bicara 56,08 dtk.
 
 Satu adegan = satu ide. Perkiraan ±2,6 kata/detik; waktu final mengikuti suara.
 
