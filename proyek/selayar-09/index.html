@@ -155,10 +155,9 @@ function subFrame(t){if(!SUB.frasa.length)return;const c=SUB.cfg;SUB.frasa.forEa
    ===================================================================================== */
 
 /* ============ [0] NASKAH & WAKTU ============ */
-const KATA = [
-  {w:'Di',t0:0.50,t1:0.66},{w:'dekatnya',t0:0.71,t1:1.21},{w:'ada',t0:1.26,t1:1.48},{w:'makam',t0:1.53,t1:1.86},{w:'yang',t0:1.91,t1:2.18},{w:'diyakini',t0:2.23,t1:2.73},{w:'warga',t0:2.78,t1:3.11},{w:'sebagai',t0:3.16,t1:3.60},{w:'makam',t0:3.65,t1:3.98},{w:'Datuk',t0:4.03,t1:4.36},{w:'ri',t0:4.41,t1:4.57},{w:'Bandang.',t0:4.62,t1:5.07},{w:'Tapi',t0:5.67,t1:5.94},{w:'sumber',t0:5.99,t1:6.38},{w:'Gowa',t0:6.43,t1:6.70},{w:'menyebut',t0:6.75,t1:7.25},{w:'makamnya',t0:7.30,t1:7.80},{w:'di',t0:7.85,t1:8.01},{w:'Tallo.',t0:8.06,t1:8.39},{w:'Sejarawan',t0:8.99,t1:9.54},{w:'menduga,',t0:9.59,t1:10.03},{w:'makam',t0:10.36,t1:10.69},{w:'di',t0:10.74,t1:10.91},{w:'Gantarang',t0:10.96,t1:11.51},{w:'milik',t0:11.56,t1:11.89},{w:'muridnya.',t0:11.94,t1:12.44}];
+const KATA = [{w:'Di',t0:0.48,t1:0.52},{w:'dekatnya',t0:0.56,t1:1.28},{w:'ada',t0:1.52,t1:1.76},{w:'makam',t0:1.84,t1:2.24},{w:'yang',t0:2.28,t1:2.32},{w:'diyakini',t0:2.40,t1:2.80},{w:'warga',t0:2.88,t1:3.28},{w:'sebagai',t0:3.36,t1:3.68},{w:'makam',t0:3.76,t1:4.00},{w:'Datuk',t0:4.08,t1:4.40},{w:'ri',t0:4.48,t1:4.56},{w:'Bandang.',t0:4.72,t1:5.16},{w:'Tapi',t0:5.96,t1:6.40},{w:'sumber',t0:6.64,t1:6.96},{w:'Gowa',t0:7.00,t1:7.28},{w:'menyebut',t0:7.36,t1:7.76},{w:'makamnya',t0:7.88,t1:8.24},{w:'di',t0:8.28,t1:8.32},{w:'Tallo.',t0:8.40,t1:8.96},{w:'Sejarawan',t0:9.92,t1:10.32},{w:'menduga,',t0:10.40,t1:11.20},{w:'makam',t0:11.36,t1:11.68},{w:'di',t0:11.76,t1:11.84},{w:'Gantarang',t0:11.88,t1:12.40},{w:'milik',t0:12.48,t1:12.72},{w:'muridnya.',t0:12.80,t1:13.60}];
 const kt = w => KATA.find(k => k.w.toLowerCase().startsWith(w)).t0;
-const MOMEN = {makam: kt('makam') - .2, tapi: kt('tapi') - .2, tallo: kt('tallo') - .3, sejarawan: kt('sejarawan') - .2, murid: kt('muridnya') - .3, DUR: 13.54};
+const MOMEN = {makam: kt('makam') - .2, tapi: kt('tapi') - .2, tallo: kt('tallo') - .3, sejarawan: kt('sejarawan') - .2, murid: kt('muridnya') - .3, DUR: 15.0};
 
 /* ============ [1] PALET & FONT ============ */
 const C = h => new THREE.Color(h).convertSRGBToLinear(), V3 = (x, y, z) => new THREE.Vector3(x, y, z), DEG = Math.PI / 180;
@@ -590,7 +589,7 @@ const SCENE = {
   kata: KATA,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['makam', 'datuk', 'bandang', 'gowa', 'tallo', 'muridnya'],
         y: () => ({x: W / 2, y: subY})},
-  audio: {vo: [], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo-09.mp3', at: 0.4, teks: 'Di dekatnya ada makam yang diyakini warga sebagai makam Datuk ri Bandang. Tapi sumber Gowa menyebut makamnya di Tallo. Sejarawan menduga, makam di Gantarang milik muridnya.'}], sfx: [{src: 'assets/audio/sfx-makam.mp3', at: 0, vol: 0.28}], music: {src: 'assets/audio/musik-09.mp3', vol: .12}},
   muat: () => Promise.all([document.fonts.load(`700 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`)]),
   build(tl) { grainOn(.06);  },
   frame(t) { gambar(t); }

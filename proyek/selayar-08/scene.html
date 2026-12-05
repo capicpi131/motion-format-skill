@@ -39,10 +39,9 @@
    ===================================================================================== */
 
 /* ============ [0] NASKAH & WAKTU ============ */
-const KATA = [
-  {w:'Di',t0:0.50,t1:0.66},{w:'Gantarang',t0:0.71,t1:1.27},{w:'berdiri',t0:1.32,t1:1.76},{w:'sebuah',t0:1.81,t1:2.19},{w:'masjid',t0:2.24,t1:2.63},{w:'tua.',t0:2.68,t1:2.90},{w:'Dindingnya',t0:3.50,t1:4.11},{w:'ribuan',t0:4.16,t1:4.54},{w:'batu',t0:4.59,t1:4.87},{w:'kali,',t0:4.92,t1:5.19},{w:'disusun',t0:5.52,t1:5.96},{w:'tanpa',t0:6.01,t1:6.34},{w:'perekat.',t0:6.39,t1:6.84},{w:'Di',t0:7.44,t1:7.60},{w:'dalamnya',t0:7.65,t1:8.15},{w:'ada',t0:8.20,t1:8.41},{w:'tujuh',t0:8.46,t1:8.79},{w:'belas',t0:8.84,t1:9.17},{w:'tiang,',t0:9.22,t1:9.55},{w:'sama',t0:9.88,t1:10.16},{w:'dengan',t0:10.21,t1:10.59},{w:'jumlah',t0:10.64,t1:11.03},{w:'rakaat',t0:11.08,t1:11.47},{w:'salat',t0:11.52,t1:11.85},{w:'wajib',t0:11.90,t1:12.23},{w:'sehari.',t0:12.28,t1:12.66},{w:'Tiang',t0:13.26,t1:13.59},{w:'utamanya',t0:13.64,t1:14.14},{w:'bahkan',t0:14.19,t1:14.58},{w:'tidak',t0:14.63,t1:14.96},{w:'menyentuh',t0:15.01,t1:15.56},{w:'lantai.',t0:15.61,t1:16.00}];
+const KATA = [{w:'Di',t0:0.48,t1:0.56},{w:'Gantarang',t0:0.60,t1:1.20},{w:'berdiri',t0:1.44,t1:1.92},{w:'sebuah',t0:2.00,t1:2.24},{w:'masjid',t0:2.32,t1:2.64},{w:'tua.',t0:2.72,t1:3.60},{w:'Dindingnya',t0:4.14,t1:4.56},{w:'ribuan',t0:4.64,t1:4.96},{w:'batu',t0:5.04,t1:5.24},{w:'kali,',t0:5.28,t1:5.92},{w:'disusun',t0:6.16,t1:6.72},{w:'tanpa',t0:6.88,t1:7.20},{w:'perekat.',t0:7.28,t1:8.20},{w:'Di',t0:8.70,t1:8.72},{w:'dalamnya',t0:8.80,t1:9.36},{w:'ada',t0:9.44,t1:9.52},{w:'tujuh',t0:9.68,t1:9.96},{w:'belas',t0:10.00,t1:10.16},{w:'tiang,',t0:10.32,t1:10.84},{w:'sama',t0:11.04,t1:11.28},{w:'dengan',t0:11.36,t1:11.52},{w:'jumlah',t0:11.60,t1:11.92},{w:'rakaat',t0:11.96,t1:12.32},{w:'salat',t0:12.40,t1:12.64},{w:'wajib',t0:12.72,t1:13.04},{w:'sehari.',t0:13.12,t1:14.08},{w:'Tiang',t0:14.62,t1:14.80},{w:'utamanya',t0:14.88,t1:15.52},{w:'bahkan',t0:15.76,t1:16.16},{w:'tidak',t0:16.32,t1:16.64},{w:'menyentuh',t0:16.72,t1:17.04},{w:'lantai.',t0:17.12,t1:17.84}];
 const kt = w => KATA.find(k => k.w.toLowerCase().startsWith(w)).t0;
-const MOMEN = {dinding: kt('dindingnya') - .2, dalam: kt('dalamnya') - .3, tujuh: kt('tujuh') - .2, rakaat: kt('rakaat'), utama: kt('utamanya') - .4, lantai: kt('lantai'), DUR: 17.10};
+const MOMEN = {dinding: kt('dindingnya') - .2, dalam: kt('dalamnya') - .3, tujuh: kt('tujuh') - .2, rakaat: kt('rakaat'), utama: kt('utamanya') - .4, lantai: kt('lantai'), DUR: 19.24};
 
 /* ============ [1] PALET & FONT ============ */
 const C = h => new THREE.Color(h).convertSRGBToLinear(), V3 = (x, y, z) => new THREE.Vector3(x, y, z), DEG = Math.PI / 180;
@@ -462,7 +461,7 @@ function ekstra(t) { const x = sstep(MOMEN.dalam - .2, MOMEN.dalam + 1.2, t);
     m.material.emissiveIntensity = k * (i === 16 ? .35 + .2 * sstep(MOMEN.utama, MOMEN.utama + .6, t) : .22) * (1 - .4 * sstep(MOMEN.utama, MOMEN.utama + .6, t) * (i < 16)); });
   CELAH.material.opacity = .45 * sstep(MOMEN.utama + .3, MOMEN.utama + 1, t) * (.85 + .15 * Math.sin(t * 5)); }
 function teks(t) { subLatar(t); taruh('#kTiang', AMAN.atas + 70); taruh('#hitung', AMAN.atas + 60);
-  const [bx, by] = proyeksi(-3.5, H0 + 2.2, 5.3); L_BATU.atur(t, MOMEN.dinding + .2, MOMEN.dalam - .3, bx, by);
+  const [bx, by] = proyeksi(-3.5, H0 + 2.2, 5.3); L_BATU.atur(t, MOMEN.dinding + .2, MOMEN.dalam - .3, Math.max(bx, 170), by);
   const [cx, cy] = proyeksi(0, H0 + .85, 0); L_CELAH.atur(t, MOMEN.lantai - .3, MOMEN.DUR - .4, cx, cy);
   const h = $('#hitung'); h.textContent = NYALA; h.style.opacity = sstep(MOMEN.tujuh, MOMEN.tujuh + .3, t) * (1 - sstep(MOMEN.rakaat - .2, MOMEN.rakaat, t));
   const c = $('#cIlus'); c.style.left = (AMAN.kiri + 10) + 'px'; c.style.top = (AMAN.bawah - 40) + 'px'; c.style.opacity = .7 * sstep(MOMEN.dalam, MOMEN.dalam + 1, t) * (1 - sstep(MOMEN.DUR - .6, MOMEN.DUR, t)); }
@@ -475,7 +474,7 @@ const SCENE = {
   kata: KATA,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['masjid', 'batu', 'kali', 'perekat', 'tujuh', 'belas', 'tiang', 'rakaat', 'lantai'],
         y: () => ({x: W / 2, y: subY})},
-  audio: {vo: [], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo-08.mp3', at: 0.4, teks: 'Di Gantarang berdiri sebuah masjid tua. Dindingnya ribuan batu kali, disusun tanpa perekat. Di dalamnya ada tujuh belas tiang, sama dengan jumlah rakaat salat wajib sehari. Tiang utamanya bahkan tidak menyentuh lantai.'}], sfx: [{src: 'assets/audio/sfx-masjid.mp3', at: 0, vol: 0.3}], music: {src: 'assets/audio/musik-08.mp3', vol: .12}},
   muat: () => Promise.all([document.fonts.load(`700 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`)]),
   build(tl) { grainOn(.06); wIn(tl, $('#kTiang'), MOMEN.rakaat - .1, {st: .08, b: 14, d: .8}); wOut(tl, $('#kTiang'), MOMEN.utama - .2); },
   frame(t) { gambar(t); }
