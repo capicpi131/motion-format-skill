@@ -529,7 +529,7 @@ const SCENE = {
   kata: KATA,
   sub: {gaya: 'polos', maks: 4, font: `800 60px '${FONT.sub}'`, warna: PAL.teks, aksen: PAL.aksen, kunci: ['1605', 'ulama', 'laut', 'selayar'],
         y: () => ({x: W / 2, y: subY})},
-  audio: {vo: [{src: 'assets/audio/vo-01.mp3', at: .4, teks: 'Tahun seribu enam ratus lima. Seorang ulama datang dari laut, singgah di sebuah pulau di selatan Sulawesi: Selayar.'}], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo-01.mp3', at: .4, teks: 'Tahun seribu enam ratus lima. Seorang ulama datang dari laut, singgah di sebuah pulau di selatan Sulawesi: Selayar.'}], sfx: [{src: 'assets/audio/sfx-pantai.mp3', at: 0, vol: .28}, {src: 'assets/audio/sfx-gong.mp3', at: 2.45, vol: .45}, {src: 'assets/audio/sfx-angin.mp3', at: 8.3, vol: .35}], music: {src: 'assets/audio/musik.mp3', vol: .12}},
   muat: () => Promise.all([document.fonts.load(`700 100px '${FONT.judul}'`), document.fonts.load(`800 60px '${FONT.sub}'`)]),
   build(tl) { grainOn(.06); wIn(tl, $('#tJudul'), MOMEN.judulMasuk, {st: .1, b: 16, d: .9}); wOut(tl, $('#tJudul'), MOMEN.judulKeluar); },
   frame(t) { gambar(t); }
