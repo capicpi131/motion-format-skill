@@ -497,10 +497,10 @@ function bolaKeLayar2() { return bolaKeLayar(119.41, -5.15); }
 /* ---- label di peta (dot + garis + teks), tiap tempat punya jendela tampil ---- */
 const LAB = {};
 /* [id, tempat, dx, dy, jendela tampil]. Dua varian untuk Makassar supaya tidak menimpa judul adegan 1 */
-const LAB_DEF = [['mks_a', 'mks', -150, 60, [[6.0, 8.3]]], ['mks_b', 'mks', 150, -80, [[9.4, 13.8], [14.4, 18.5], [25.0, 35.2]]],
+const LAB_DEF = [['mks_a', 'mks', -150, 60, [[6.0, 8.3]]], ['mks_b', 'mks', 150, -80, [[9.4, 13.8], [14.4, 18.5], [25.0, 33.0]]],
   ['jnp', 'jnp', 150, 60, [[28.4, 32.0]]], ['btg', 'btg', 150, -60, [[30.2, 34.0]]], ['blk', 'blk', 150, 60, [[32.0, 35.2]]], ['tnb', 'tnb', 130, -90, [[33.4, 35.3]]],
   ['bra', 'bra', -130, -70, [[10.4, 13.8], [34.2, 44.8]]], ['pam', 'pam', 160, 60, [[38.4, 44.8]]], ['ksr', 'ksr', 150, 70, [[9.8, 13.8], [19.6, 24.4], [46.45, 54.0]]],
-  ['mks2', 'mks2', 110, -70, [[45.8, 46.6]]], ['bnt', 'bnt', -170, 50, [[45.8, 46.6]]]];
+  ['mks2', 'mks2', 110, -70, [[45.8, 46.6]]], ['bnt', 'bnt', -120, 120, [[45.8, 46.6]]]];
 LAB_DEF.forEach(([id, k, dx, dy]) => LAB[id] = label({dx, dy, teks: TEMPAT[k][2], warna: k === 'ksr' ? '#ffd36e' : '#fff1cf', ukuran: 38}));
 function labelPeta(t) { LAB_DEF.forEach(([id, k, , , W_]) => { const q = TEMPAT[k]; let a = 1e9, b = 1e9; for (const [x, y] of W_) if (t >= x && t < y) { a = x; b = y; }
   const P = layar(keDunia(q[0], q[1], tinggiDi(q[0], q[1]) + .03)); LAB[id].atur(t, a, b, P.x, P.y); }); }
