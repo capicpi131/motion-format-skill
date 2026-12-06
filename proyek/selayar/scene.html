@@ -630,7 +630,17 @@ const SCENE = {
   sub: {gaya: 'polos', maks: 4, font: "800 62px 'Pathway Extreme'", warna: '#fffaf0', aksen: '#ffd36e',
     kunci: ['selayar', 'lima', 'puluh', 'menit', 'udara', 'darat', 'laut', 'pesawat', 'flyjaya', 'senin', 'rabu', 'jumat', 'enam', 'bira', 'feri', 'pamatata', 'cuaca', 'ferizy', 'asdp', 'seratus', 'cepat', 'seru', 'santai', 'selamat', 'kapal', 'dharma', 'kartika', 'benteng', 'malam', 'pagi', 'tiga'],
     y: () => ({x: W / 2, y: H - 92})},
-  audio: {vo: RENCANA_VO.map((v, i) => ({...v, teks: VO[i].filter((_, k) => k % 3 === 0).join(' ')})).filter((v, i) => i < 8 || ADA_VO08), sfx: [], music: null},
+  audio: {vo: RENCANA_VO.map((v, i) => ({...v, teks: VO[i].filter((_, k) => k % 3 === 0).join(' ')})).filter((v, i) => i < 8 || ADA_VO08), sfx: [
+    {src:'assets/audio/sfx-01-whoosh-awan.mp3', at:1.2, vol:.55},
+    {src:'assets/audio/sfx-02-ting.mp3', at:5.4, vol:.6},
+    {src:'assets/audio/sfx-03-swish.mp3', at:11.0, vol:.5},
+    {src:'assets/audio/sfx-04-pesawat.mp3', at:16.0, vol:.22},
+    {src:'assets/audio/sfx-05-bus.mp3', at:27.0, vol:.22},
+    {src:'assets/audio/sfx-06-ombak-feri.mp3', at:37.8, vol:.35},
+    {src:'assets/audio/sfx-07-klakson-kapal.mp3', at:65.8, vol:.3},
+    {src:'assets/audio/sfx-09-pop.mp3', at:69.2, vol:.5},
+    {src:'assets/audio/sfx-10-ombak-burung.mp3', at:85.5, vol:.28}],
+    loops: [{src:'assets/audio/sfx-08-laut-malam.mp3', a:49.0, b:68.7, vol:.16}], music: null},
   muat() {
     const DAR = bacaDaratan();
     if (!DAR) { $('#galat').style.display = 'block'; __errs.push('daratan-50m.js tidak ditemukan di folder proyek (salin dari assets/gaya/peta-relief/)'); return; }
