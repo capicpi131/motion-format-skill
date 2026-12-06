@@ -548,7 +548,7 @@ const VO = [
   ['Satu', .16, .4, 'tips:', .48, 1.2, 'jadwal', 1.36, 1.76, 'bisa', 1.84, 2, 'berubah', 2.08, 2.56, 'karena', 2.6, 2.8, 'cuaca.', 2.88, 3.92, 'Cek', 3.97, 4.08, 'dulu', 4.16, 4.32, 'di', 4.4, 4.48, 'Ferizy,', 4.52, 5.2, 'atau', 5.36, 5.68, 'telepon', 5.76, 6.16, 'ASDP,', 6.24, 7.28, 'seratus', 7.4, 7.76, 'sembilan', 7.84, 8.08, 'puluh', 8.16, 8.32, 'satu.', 8.4, 9.12],
   ['Cepat,', 0.07, 0.68, 'seru,', 0.8, 1.4, 'atau', 1.52, 1.72, 'santai,', 1.76, 2.52, 'semuanya', 2.72, 3.28, 'sampai', 3.52, 3.84, 'di', 3.92, 4, 'Selayar.', 4.04, 4.88],
   ['Selamat', .16, .48, 'datang', .56, .96, 'di', 1, 1.04, 'Selayar!', 1.12, 2]];
-const ADA_VO08 = false;   // klip penutup (vo-08) belum ada; ubah ke true setelah berkasnya dipasang
+const ADA_VO08 = true;    // klip penutup (vo-08) belum ada; ubah ke true setelah berkasnya dipasang
 const KATA = []; VO.forEach((v, i) => { if (i === 8 && !ADA_VO08) return; for (let k = 0; k < v.length; k += 3) KATA.push({w: v[k], t0: +(AT[i] + v[k + 1]).toFixed(3), t1: +(AT[i] + v[k + 2]).toFixed(3)}); });
 const DUR_VO = VO.map(v => +(v[v.length - 1] + .1).toFixed(2));
 /* vo-02 (tiga cara), vo-09 (kapal, baru) dan vo-07 (ringkasan) perlu direkam ulang; klip lain tetap */
