@@ -1,0 +1,15 @@
+{
+ "catatan": "Efek suara (ElevenLabs eleven_text_to_sound_v3). Waktu 'at' = detik di video 90 detik. Volume dibuat rendah supaya tidak menutupi suara Citra. Dicampur dengan ffmpeg ke video jadi.",
+ "efek": [
+  {"nama": "sfx-01-whoosh-awan",    "at": 1.2,  "vol": 0.55, "durasi": 2.48},
+  {"nama": "sfx-02-ting-lima-puluh", "at": 5.4,  "vol": 0.6,  "durasi": 1.0},
+  {"nama": "sfx-03-swish-tiga-rute", "at": 11.0, "vol": 0.5,  "durasi": 1.0},
+  {"nama": "sfx-04-pesawat",         "at": 16.0, "vol": 0.22, "durasi": 8.0},
+  {"nama": "sfx-05-bus",             "at": 27.0, "vol": 0.22, "durasi": 8.0},
+  {"nama": "sfx-06-ombak-klakson-feri", "at": 37.8, "vol": 0.35, "durasi": 6.0},
+  {"nama": "sfx-07-klakson-kapal",   "at": 65.8, "vol": 0.3,  "durasi": 3.0},
+  {"nama": "sfx-08-laut-malam",      "a": 49.0, "b": 68.7, "vol": 0.16, "durasi": 12.0, "ulang": true},
+  {"nama": "sfx-09-pop-tips",        "at": 69.2, "vol": 0.5,  "durasi": 0.48},
+  {"nama": "sfx-10-ombak-burung",    "at": 85.5, "vol": 0.28, "durasi": 6.0}
+ ]
+}
