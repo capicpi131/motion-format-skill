@@ -4,3 +4,7 @@ proyek/selayar/selayar-90-tanpa-suara.mp4
 proyek/selayar/selayar-90-bersuara.mp4
 proyek/selayar/cek-8-detik*.mp4
 proyek/selayar/.mix.m4a
+proyek/selayar-reels/*.mp4
+proyek/selayar-reels/.video-sunyi.mp4
+proyek/selayar-reels/.mix.m4a
+!proyek/selayar-reels/selayar-reels-ringan.mp4

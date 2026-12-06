@@ -64,6 +64,10 @@
 .krt{position:absolute;left:110px;width:900px;padding:16px 30px;border-radius:28px;display:flex;gap:26px;align-items:center}
 #kA{top:232px}#kB{top:452px}#kC{top:672px}
 #pK{top:236px;width:800px;padding:20px 28px}#pK .r{margin-top:12px}#pK .tx{font-size:32px}#pK .tx small{font-size:24px}#pK .tm b{font-size:48px}
+#pK .trf{display:grid;grid-template-columns:290px 140px 140px 120px;row-gap:5px;font:700 26px/1.2 'Radio Canada';color:#eaf7fa;text-shadow:0 2px 8px rgba(3,24,48,.35)}
+#pK .trf .th{font:800 19px/1.2 'Radio Canada';letter-spacing:.12em;color:#d9c2ff;text-align:right}#pK .trf .th:first-child{text-align:left}
+#pK .trf b{color:#ffd36e;font-weight:800;text-align:right}#pK .trf .rt{font-size:24px}#pK .trf .bl{border-top:2px solid rgba(217,194,255,.4);padding-top:6px}
+#pK .trf .kd{grid-column:1/5;font-size:24px;margin-top:6px}#pK .trf .kd b{text-align:left}
 #pK .pl{transform:none;fill:none;stroke:#d9c2ff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;top:24px;width:54px;height:54px}#pK .lin{border-color:#d9c2ff}
 .kc{flex:none;width:400px}.kr{flex:1}
 .kh{display:flex;align-items:center;gap:16px;font:900 40px/1 'Pathway Extreme'}
@@ -544,7 +548,7 @@ const VO = [
   ['Mau', .08, .24, 'cepat?', .32, .92, 'Naik', 1.12, 1.28, 'pesawat', 1.36, 1.6, 'FlyJaya', 1.68, 2.24, 'dari', 2.28, 2.4, 'Makassar.', 2.48, 3.28, 'Terbang', 3.52, 3.92, 'Senin,', 4, 4.6, 'Rabu,', 4.72, 5.08, 'dan', 5.12, 5.2, 'Jumat,', 5.36, 5.88, 'berangkat', 6, 6.32, 'pukul', 6.4, 6.64, 'enam', 6.8, 6.96, 'lewat', 7.04, 7.28, 'dua', 7.36, 7.48, 'puluh', 7.52, 7.68, 'pagi.', 7.76, 8.44, 'Bagasi', 8.48, 8.8, 'gratis', 8.88, 9.36, 'sepuluh', 9.44, 9.68, 'kilo.', 9.76, 10.4],
   ['Mau', .08, .24, 'petualangan?', .32, 1.16, 'Dari', 1.36, 1.52, 'Makassar,', 1.6, 2.28, 'menuju', 2.4, 2.72, 'Pelabuhan', 2.76, 3.12, 'Bira', 3.2, 3.52, 'di', 3.56, 3.6, 'Bulukumba.', 3.68, 4.32, 'Sekitar', 4.72, 5.12, 'dua', 5.2, 5.32, 'ratus', 5.36, 5.6, 'kilometer,', 5.68, 6.48, 'empat', 6.6, 6.8, 'sampai', 6.88, 7.2, 'lima', 7.28, 7.44, 'jam.', 7.52, 8, 'Bisa', 8.16, 8.4, 'naik', 8.44, 8.64, 'bus', 8.8, 8.96, 'dari', 9.04, 9.2, 'Terminal', 9.28, 9.68, 'Mallengkeri.', 9.76, 10.72],
   ['Dari', .24, .32, 'Bira,', .4, 1.04, 'naik', 1.2, 1.44, 'feri', 1.56, 1.76, 'ke', 1.84, 1.92, 'Pelabuhan', 2, 2.4, 'Pamatata', 2.48, 3.04, 'di', 3.12, 3.2, 'Selayar.', 3.33, 4.16, 'Dua', 4.2, 4.32, 'kali', 4.4, 4.56, 'sehari,', 4.64, 5.28, 'kira-kira', 5.36, 6, 'dua', 6.24, 6.4, 'sampai', 6.56, 6.8, 'tiga', 6.88, 7.04, 'jam.', 7.2, 7.76, 'Nikmati', 7.84, 8.32, 'lautnya!', 8.36, 9.28],
-  ['Mau', 0.204, 0.24, 'santai?', 0.28, 1.04, 'Naik', 1.28, 1.52, 'kapal', 1.6, 1.76, 'Dharma', 1.84, 2.08, 'Kartika', 2.12, 2.72, 'langsung', 2.8, 3.2, 'dari', 3.28, 3.44, 'Pelabuhan', 3.52, 3.92, 'Soekarno-Hatta,', 3.96, 4.68, 'Makassar,', 4.72, 5.28, 'ke', 5.44, 5.52, 'Pelabuhan', 5.6, 6, 'Benteng,', 6.08, 6.52, 'Selayar.', 6.56, 7.36, 'Berangkat', 7.6, 8, 'malam', 8.12, 8.32, 'pukul', 8.4, 8.64, 'delapan,', 8.72, 9.36, 'tiba', 9.52, 9.76, 'pagi', 9.84, 10.16, 'sekitar', 10.24, 10.56, 'setengah', 10.64, 10.88, 'tujuh.', 10.96, 11.52, 'Kira-kira', 11.76, 12.4, 'sepuluh', 12.56, 12.8, 'setengah', 12.88, 13.12, 'jam.', 13.28, 13.76, 'Tiket', 14, 14.4, 'mulai', 14.48, 14.72, 'seratus', 14.8, 15.12, 'sembilan', 15.2, 15.52, 'puluh', 15.6, 15.72, 'ribu', 15.76, 15.96, 'rupiah.', 16, 16.68, 'Berlayar', 16.88, 17.28, 'dua', 17.36, 17.52, 'kali', 17.6, 17.76, 'seminggu,', 17.84, 18.48, 'hari', 18.56, 18.72, 'berangkatnya', 18.8, 19.36, 'berbeda', 19.48, 19.84, 'tiap', 19.92, 20.08, 'bulan.', 20.16, 20.64, 'Cek', 20.8, 20.96, 'jadwalnya', 21.04, 21.44, 'dulu', 21.48, 21.68, 'ya!', 21.76, 22.24],
+  ['Mau', 0.204, 0.24, 'santai?', 0.28, 1.04, 'Naik', 1.28, 1.52, 'kapal', 1.6, 1.76, 'Dharma', 1.84, 2.08, 'Kartika', 2.12, 2.72, 'langsung', 2.8, 3.2, 'dari', 3.28, 3.44, 'Pelabuhan', 3.52, 3.92, 'Soekarno-Hatta,', 3.96, 4.68, 'Makassar,', 4.72, 5.28, 'ke', 5.44, 5.52, 'Pelabuhan', 5.6, 6, 'Benteng,', 6.08, 6.52, 'Selayar.', 6.56, 7.36, 'Berangkat', 7.6, 8, 'malam', 8.12, 8.32, 'pukul', 8.4, 8.64, 'delapan,', 8.72, 9.36, 'tiba', 9.52, 9.76, 'pagi', 9.84, 10.16, 'sekitar', 10.24, 10.56, 'setengah', 10.64, 10.88, 'tujuh.', 10.96, 11.52, 'Kira-kira', 11.76, 12.4, 'sepuluh', 12.56, 12.8, 'setengah', 12.88, 13.12, 'jam.', 13.28, 13.76, 'Berlayar', 16.88, 17.28, 'dua', 17.36, 17.52, 'kali', 17.6, 17.76, 'seminggu,', 17.84, 18.48, 'hari', 18.56, 18.72, 'berangkatnya', 18.8, 19.36, 'berbeda', 19.48, 19.84, 'tiap', 19.92, 20.08, 'bulan.', 20.16, 20.64, 'Cek', 20.8, 20.96, 'jadwalnya', 21.04, 21.44, 'dulu', 21.48, 21.68, 'ya!', 21.76, 22.24],
   ['Satu', .16, .4, 'tips:', .48, 1.2, 'jadwal', 1.36, 1.76, 'bisa', 1.84, 2, 'berubah', 2.08, 2.56, 'karena', 2.6, 2.8, 'cuaca.', 2.88, 3.92, 'Cek', 3.97, 4.08, 'dulu', 4.16, 4.32, 'di', 4.4, 4.48, 'Ferizy,', 4.52, 5.2, 'atau', 5.36, 5.68, 'telepon', 5.76, 6.16, 'ASDP,', 6.24, 7.28, 'seratus', 7.4, 7.76, 'sembilan', 7.84, 8.08, 'puluh', 8.16, 8.32, 'satu.', 8.4, 9.12],
   ['Cepat,', 0.07, 0.68, 'seru,', 0.8, 1.4, 'atau', 1.52, 1.72, 'santai,', 1.76, 2.52, 'semuanya', 2.72, 3.28, 'sampai', 3.52, 3.84, 'di', 3.92, 4, 'Selayar.', 4.04, 4.88],
   ['Selamat', .16, .48, 'datang', .56, .96, 'di', 1, 1.04, 'Selayar!', 1.12, 2]];
@@ -681,11 +685,17 @@ $('#info').innerHTML = `
 <div class="pnl" id="pK">
   ${baris('feri', '<b>KM Dharma Kartika</b><small>Kapal ro-ro · Dharma Lautan Utama (DLU)</small>')}
   <div class="r tlr"><div class="tm"><b>20.00</b><small>MAKASSAR</small></div><div class="trk"><span class="dur">±10,5 jam</span><i class="lin"></i><svg class="pl" viewBox="0 0 64 64">${IK.feri}</svg></div><div class="tm"><b>06.30</b><small>BENTENG</small></div></div>
-  ${baris('tiket', '<b>Rp190.000</b> duduk · <b>Rp200.000</b> tidur<small>Tiket ekonomi dewasa, per orang</small>')}
+  <div class="r"><div class="trf">
+    <span class="th">TIKET EKONOMI</span><span class="th">DEWASA</span><span class="th">ANAK</span><span class="th">BAYI</span>
+    <span class="rt">MKS → SLYR · tidur</span><b>235.000</b><b>185.000</b><b>25.000</b>
+    <span class="rt">MKS → SLYR · duduk</span><b>225.000</b><b>175.000</b><b>25.000</b>
+    <span class="rt bl">SLYR → MKS · tidur</span><b class="bl">202.000</b><b class="bl">152.000</b><b class="bl">25.000</b>
+    <span class="rt">SLYR → MKS · duduk</span><b>192.000</b><b>142.000</b><b>25.000</b>
+    <span class="kd">Mobil <b>950.000</b> (gratis sopir) · Motor <b>255.200</b></span>
+  </div></div>
   ${baris('jam', '<b>2× seminggu</b> · hari berbeda tiap bulan<small>Okt 2026: Selasa &amp; Jumat · cek jadwal terbaru</small>')}
-  ${baris('telepon', '<b>0851-2211-9250</b><small>Info &amp; reservasi DLU Ferry</small>')}
 </div>
-<div class="fn" id="fK">Jadwal &amp; tarif per Oktober 2026, bisa berubah. Tiba di pelabuhan lebih awal sebelum pukul 20.00. Sumber: Jawa Pos, DLU Ferry</div>
+<div class="fn" id="fK">Rupiah per orang/kendaraan, bisa berubah. Bayi 0–2 th · anak 2–12 th · dewasa 12 th ke atas. Tiba di pelabuhan sebelum 20.00.</div>
 
 <div class="hdr" id="h6"><div class="k">TIPS PENTING</div><div class="t">SEBELUM BERANGKAT</div></div>
 <div class="pnl" id="p6">
@@ -702,7 +712,7 @@ $('#info').innerHTML = `
 <div class="krt" id="kB"><div class="kc"><div class="kh"><div class="ik2">${ik('bus')}${ik('feri')}</div><span>DARAT + FERI</span></div><div class="kb">±6–8 jam</div></div>
   <div class="kr"><div class="kl">±200 km ke Bira (4–5 jam)</div><div class="kl">Feri 2–3 jam, 2 trip/hari</div><div class="kl">Bisa mampir sepanjang jalan</div><div class="tag">PALING SERU</div></div></div>
 <div class="krt" id="kC"><div class="kc"><div class="kh">${ik('feri')}<span>KAPAL LANGSUNG</span></div><div class="kb">±10,5 jam</div></div>
-  <div class="kr"><div class="kl">Berangkat 20.00 · tiba ±06.30</div><div class="kl">Mulai Rp190.000 per orang</div><div class="kl">2× seminggu · cek jadwal</div><div class="tag">PALING SANTAI</div></div></div>
+  <div class="kr"><div class="kl">Berangkat 20.00 · tiba ±06.30</div><div class="kl">Tiket dewasa Rp225.000</div><div class="kl">2× seminggu · cek jadwal</div><div class="tag">PALING SANTAI</div></div></div>
 <div class="fn" id="f7">Total darat + feri adalah perkiraan, belum termasuk menunggu kapal.</div>
 
 <div id="akhir"><div class="a1">SELAMAT DATANG</div><div class="a2">DI SELAYAR</div><div class="a3">Jadwal dapat berubah. Cek ulang sebelum berangkat.</div>

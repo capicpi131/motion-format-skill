@@ -1,0 +1,675 @@
+<!--@TITLE Cara ke Selayar · adegan 1-->
+<!--@RASIO 16:9-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pathway+Extreme:opsz,wdth,wght@8..72,75..100,500..900&family=Radio+Canada:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<script src="lib/three.min.js"></script><script src="lib/gsap.min.js"></script>
+<!-- garis pantai dunia (Natural Earth). WAJIB disalin ke folder proyek: lihat references/gaya/peta-relief.md -->
+<script src="daratan-50m.js"></script>
+<style>
+#stage{background:#0a1426}
+#angkasa{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 50%,#3f86c9 0%,#24609f 55%,#173f78 100%)}
+#langit{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#3d6680 0%,#86a6b0 34%,#c5c8b8 70%,#d6c6a2 100%)}
+#gl,#ov,#awan{position:absolute;left:0;top:0}
+#tilt{position:absolute;inset:0;pointer-events:none;opacity:0}
+#tilt i{position:absolute;left:0;right:0;height:430px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#tilt .a{top:0;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent)}
+#tilt .b{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000 80%);mask-image:linear-gradient(transparent,#000 80%)}
+#scrimA{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,40,70,.3),rgba(8,40,70,0));pointer-events:none}
+#scrimB{position:absolute;left:-160px;top:0;width:1000px;height:560px;background:radial-gradient(closest-side,rgba(5,16,28,.5),rgba(5,16,28,0));pointer-events:none;opacity:0}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 48%,rgba(0,0,0,0) 60%,rgba(6,30,60,.28) 100%)}
+.kick{position:absolute;left:0;right:0;text-align:center;font:700 40px/1 'Pathway Extreme';font-stretch:88%;letter-spacing:.12em;color:#fff6e6;opacity:0;
+  text-shadow:0 2px 0 rgba(6,20,32,.6),0 4px 22px rgba(4,16,28,.75)}
+.kick .ln{display:block;margin:22px auto 0;height:3px;width:0;background:#c98a2c;border-radius:2px}
+#judul{position:absolute;left:0;right:0;text-align:center;font:900 150px/1 'Pathway Extreme';font-stretch:90%;letter-spacing:.02em;color:#fffaf0;opacity:0;white-space:nowrap;
+  text-shadow:0 4px 0 rgba(20,40,50,.55),0 10px 30px rgba(6,22,34,.7),0 0 60px rgba(6,22,34,.4)}
+.pul{position:absolute;left:0;top:0;font:700 50px/1.08 'Radio Canada';letter-spacing:.22em;color:#fffaf0;white-space:nowrap;text-align:center;opacity:0;
+  text-shadow:0 2px 0 rgba(16,28,10,.6),0 4px 18px rgba(0,0,0,.65)}
+#hit{position:absolute;left:84px;top:0;color:#fff8ec;opacity:0;text-shadow:0 3px 0 rgba(6,20,32,.5),0 6px 26px rgba(4,16,28,.8)}
+#hit .cap{font:700 46px/1 'Radio Canada';letter-spacing:.14em}
+#hit .num{font:800 168px/1 'Pathway Extreme';font-stretch:90%;margin-top:8px;white-space:nowrap}
+#hit .ket{font:600 54px/1 'Radio Canada';color:#ffc76e;margin-top:10px}
+#scrimC{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(6,34,62,.62),rgba(6,34,62,0));pointer-events:none;opacity:0}
+#info{position:absolute;inset:0;pointer-events:none}
+.hdr{position:absolute;left:110px;top:60px;opacity:0}
+.hdr .k{font:700 34px/1 'Pathway Extreme';font-stretch:88%;letter-spacing:.16em;color:#ffe3a1;text-shadow:0 2px 0 rgba(6,30,52,.6),0 4px 18px rgba(4,24,44,.7)}
+.hdr .t{font:900 84px/1 'Pathway Extreme';font-stretch:90%;color:#fffaf0;margin-top:14px;white-space:nowrap;text-shadow:0 4px 0 rgba(10,50,80,.55),0 10px 30px rgba(6,30,50,.6)}
+.pnl,.krt{background:rgba(8,48,84,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.3);box-shadow:0 20px 60px rgba(3,24,48,.35);color:#fffaf0;opacity:0}
+.pnl{position:absolute;left:110px;top:262px;width:680px;padding:26px 30px;border-radius:28px}
+.pnl .r{display:flex;align-items:center;gap:20px;margin-top:20px;opacity:0}
+.pnl .r:first-child{margin-top:0}
+.ik{flex:none;width:66px;height:66px}.ik svg{width:100%;height:100%;fill:none;stroke:#ffe3a1;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.ik2{flex:none;display:flex;gap:6px}.ik2 .ik{width:54px;height:54px}
+.tx{font:700 36px/1.2 'Radio Canada';text-shadow:0 2px 8px rgba(3,24,48,.35)}.tx b{color:#ffd36e;font-weight:800}
+.tx small{display:block;font:600 27px/1.25 'Radio Canada';color:#d7f1f5;margin-top:4px}
+.lbl{font:700 22px/1 'Radio Canada';letter-spacing:.18em;color:#cfe8ee;margin-bottom:10px}
+.hr,.jd{width:100%}
+.hari{display:flex;gap:9px}.hari i{flex:1;text-align:center;padding:13px 0;border-radius:15px;font:800 26px/1 'Pathway Extreme';font-style:normal;background:rgba(255,255,255,.14);color:#bfdde5}
+.hari i.on{background:#ffd36e;color:#0b3556;box-shadow:0 0 22px rgba(255,211,110,.55)}
+.tlr{gap:14px}.tm b{display:block;font:900 54px/1 'Pathway Extreme';color:#fffaf0}.tm small{display:block;font:700 22px/1.2 'Radio Canada';letter-spacing:.14em;color:#d7f1f5;margin-top:6px}
+.trk{position:relative;flex:1;height:78px}.lin{position:absolute;left:0;right:0;top:52px;border-top:4px dashed #ffd36e}
+.dur{position:absolute;left:0;right:0;top:0;text-align:center;font:800 28px/1 'Radio Canada';color:#ffd36e}
+.pl{position:absolute;top:30px;width:44px;height:44px;fill:#fffaf0;stroke:#0d3a5c;stroke-width:2;transform:rotate(90deg)}
+.jr{display:flex;align-items:baseline;gap:22px;font:700 33px/1.2 'Radio Canada';margin-top:12px}.jr span{flex:1}.jr b{font:900 44px/1 'Pathway Extreme';color:#ffd36e}
+.fn{position:absolute;left:110px;top:905px;width:1100px;font:500 24px/1.3 'Radio Canada';color:#eaf7fa;opacity:0;text-shadow:0 2px 8px rgba(3,24,48,.7)}
+.pil{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 14px;border-radius:999px;background:rgba(8,48,84,.64);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.35);font:800 32px/1 'Pathway Extreme';color:#fffaf0;opacity:0}
+.pil svg{width:40px;height:40px;fill:none;stroke:#ffe3a1;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.krt{position:absolute;left:110px;width:900px;padding:16px 30px;border-radius:28px;display:flex;gap:26px;align-items:center}
+#kA{top:232px}#kB{top:452px}#kC{top:672px}
+#pK{top:236px;width:800px;padding:20px 28px}#pK .r{margin-top:12px}#pK .tx{font-size:32px}#pK .tx small{font-size:24px}#pK .tm b{font-size:48px}
+#pK .pl{transform:none;fill:none;stroke:#d9c2ff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;top:24px;width:54px;height:54px}#pK .lin{border-color:#d9c2ff}
+.kc{flex:none;width:400px}.kr{flex:1}
+.kh{display:flex;align-items:center;gap:16px;font:900 40px/1 'Pathway Extreme'}
+.kb{font:900 58px/1 'Pathway Extreme';color:#ffd36e;margin:10px 0 0;white-space:nowrap;text-shadow:0 4px 0 rgba(10,50,80,.5)}
+.kl{font:700 27px/1.32 'Radio Canada'}
+.tag{margin-top:8px;display:inline-block;padding:7px 20px;border-radius:999px;background:#ffd36e;color:#0b3556;font:800 23px/1 'Pathway Extreme';letter-spacing:.08em}
+#akhir{position:absolute;left:0;right:0;top:200px;text-align:center;opacity:0;text-shadow:0 4px 0 rgba(10,50,80,.55),0 12px 40px rgba(6,30,50,.65)}
+#akhir .a1{font:900 150px/1 'Pathway Extreme';font-stretch:90%;color:#fffaf0}#akhir .a2{font:900 190px/1 'Pathway Extreme';font-stretch:90%;color:#ffd36e;margin-top:8px}
+#akhir .a3{font:700 46px/1.2 'Radio Canada';color:#fffaf0;margin-top:30px}#akhir .a4{font:500 24px/1.3 'Radio Canada';color:#eaf7fa;margin-top:26px}
+#galat{position:absolute;left:60px;right:60px;top:760px;font:700 46px/1.3 'Radio Canada';color:#ffd6c2;text-align:center;display:none}
+</style>
+<!--@BODY-->
+<div id="angkasa"></div><div id="langit"></div>
+<canvas id="gl"></canvas>
+<canvas id="ov"></canvas>
+<div id="tilt"><i class="a"></i><i class="b"></i></div>
+<canvas id="awan"></canvas>
+<div id="scrimA"></div><div id="scrimB"></div><div id="vig"></div>
+<div id="scrimC"></div><div class="pul" id="pSum">SULAWESI</div>
+<div class="pul" id="pMal">PULAU<br>SELAYAR</div>
+<div class="kick" id="kick1">PULAU DI UJUNG SELATAN SULAWESI<span class="ln"></span></div>
+<div class="kick" id="kick2">DARI MAKASSAR · LEWAT UDARA<span class="ln"></span></div>
+<div id="judul">SELAYAR</div>
+<div id="hit"><div class="cap">TERBANG DARI MAKASSAR</div><div class="num"><span id="nv">0</span></div><div class="ket">menit saja</div></div>
+<div id="info"></div>
+<div id="galat">File <b>daratan-50m.js</b> belum ada di folder proyek.<br>Salin dari assets/gaya/peta-relief/ (lihat resep).</div>
+<!--@SCRIPT-->
+/* =====================================================================================
+   GAYA · PETA RELIEF SINEMATIK — contoh pembuka "Selat Malaka: jalur kapal tersibuk" (9 dtk)
+   Butuh file data daratan-50m.js DI FOLDER PROYEK (garis pantai Natural Earth, domain publik):
+     cp "<folder-skill>/assets/gaya/peta-relief/daratan-50m.js" <proyek>/      (mf.py baru hanya menyalin scene.html)
+   Aman untuk 9:16 dan 16:9 (kanvas ikut W×H, teks ikut AMAN). Panggang ±0,5–1 dtk saat muat; 1 frame ±0,1 dtk.
+   Peta isi file ini:
+   [A] TOPIK   — wilayah relief, punggung gunung, gunung api, paparan dangkal, jalur, titik label.
+                 >>> Untuk topik baru, ganti terutama bagian ini + teks di @BODY + SCENE.kata. <<<
+   [B] DATA    — baca window.DARATAN (cincin lon/lat) + noise & jarak (EDT) buatan sendiri.
+   [C] PANGGANG RELIEF — sekali saat muat: tinggi (m) -> bayangan bukit + AO + bayangan jatuh +
+                 warna darat/laut bergradasi kedalaman + gema garis pantai -> 1 tekstur RGBA.
+   [D] BOLA DUNIA — tekstur equirectangular dari data yang sama, atmosfer, rotasi ke lon/lat.
+   [E] MEDAN 3D — mesh tinggi + shader (kilau laut, garis pantai bercahaya, bayangan awan, kabut).
+   [F] KAMERA  — kunci waktu {t, lon, lat, jarak, arah, miring} dihaluskan Catmull-Rom.
+   [G] LAPIS 2D — jalur dunia di bola, jalur kapal + kapal bergerak, awan transisi.
+   [H] SCENE   — waktu teks, label, subtitle contoh, frame(t).
+   Semua gerak = fungsi t. Tanpa Math.random tak berbenih.
+   ===================================================================================== */
+const DEG = Math.PI / 180;
+
+/* ---------------- [A] TOPIK ---------------- */
+const WIL = {lon0: 117.4, lon1: 123.0, lat0: -8.4, lat1: -3.0, ppd: 100};      // Sulawesi Selatan bagian selatan + Selayar
+const LONC = (WIL.lon0 + WIL.lon1) / 2, LATC = (WIL.lat0 + WIL.lat1) / 2, KX = Math.cos(LATC * Math.PI / 180);
+const SKALA_TINGGI = .00022;
+const LERENG_BAYANG = 2.2;
+const MATAHARI = [.6, .55, .4];                                          // atlas pagi: matahari dari timur
+const PUNGGUNG = [
+  [[[119.95, -5.2], [119.93, -5.45], [119.98, -5.7]], 2200, .22],        // Lompobattang (perkiraan)
+  [[[120.42, -5.85], [120.45, -6.2], [120.52, -6.6], [120.55, -6.9]], 420, .1]];   // bukit rendah Selayar (perkiraan)
+const GUNUNG = [[119.93, -5.33, 2871]];
+const PAPARAN = [];
+// rute: Makassar -> Selayar (garis lurus ilustratif, bukan jalur penerbangan resmi)
+const JALUR = [[119.41, -5.15], [119.75, -5.45], [120.1, -5.8], [120.4, -6.05]];
+const CABANG = [];
+const TITIK = {sum: [119.75, -4.95], mal: [120.78, -6.3], sing: [119.41, -5.15], sempit: [120.42, -6.08]};   // label Sulawesi, label Selayar, Makassar, titik tujuan
+const PELABUHAN = [[119.41, -5.15], [120.42, -6.08]];
+const DUNIA = [[[106.8, -6.2], [112.5, -6.9], [119.41, -5.15]], [[103.8, 1.3], [110, -2], [119.41, -5.15]], [[139.8, 35.7], [128, 12], [119.41, -5.15]]];
+
+/* ---------------- [B] DATA + matematika kecil ---------------- */
+function bacaDaratan() {
+  const D = window.DARATAN; if (!D) return null; const s = D.skala;
+  return D.cincin.map(str => { const a = str.split(','), p = []; let x = 0, y = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let i = 0; i < a.length; i += 2) { x += +a[i]; y += +a[i + 1]; const lo = x / s, la = y / s; p.push([lo, la]);
+      if (lo < x0) x0 = lo; if (lo > x1) x1 = lo; if (la < y0) y0 = la; if (la > y1) y1 = la; }
+    p.kotak = [x0, y0, x1, y1]; return p; });
+}
+const hh = (i, j, s) => { let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(s, 982451653)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function vn(x, y, s) { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  const a = hh(i, j, s), b = hh(i + 1, j, s), c = hh(i, j + 1, s), d = hh(i + 1, j + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+function fbm(x, y, s, o) { let v = 0, a = .5; for (let k = 0; k < o; k++) { v += a * vn(x, y, s + k * 17); x *= 2.03; y *= 2.03; a *= .5; } return v; }
+function rdg(x, y, s, o) { let v = 0, a = .5; for (let k = 0; k < o; k++) { let n = 1 - Math.abs(vn(x, y, s + k * 31) * 2 - 1); v += a * n * n; x *= 2.1; y *= 2.1; a *= .5; } return v; }
+// jarak ke piksel bertanda terdekat (transformasi jarak eksak 2 lintasan), satuan piksel
+function jarak(tanda, w, h) {
+  const BIG = 1e12, g = new Float64Array(w * h), n = Math.max(w, h), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+  for (let i = 0; i < w * h; i++) g[i] = tanda[i] ? 0 : BIG;
+  const satu = len => { let k = 0; v[0] = 0; z[0] = -1e30; z[1] = 1e30;
+    for (let q = 1; q < len; q++) { let s; for (;;) { const p = v[k]; s = ((f[q] + q * q) - (f[p] + p * p)) / (2 * q - 2 * p); if (s <= z[k]) k--; else break; }
+      k++; v[k] = q; z[k] = s; z[k + 1] = 1e30; }
+    k = 0; for (let q = 0; q < len; q++) { while (z[k + 1] < q) k++; const p = v[k]; d[q] = (q - p) * (q - p) + f[p]; } };
+  for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) f[y] = g[y * w + x]; satu(h); for (let y = 0; y < h; y++) g[y * w + x] = d[y]; }
+  const o = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) f[x] = g[y * w + x]; satu(w); for (let x = 0; x < w; x++) o[y * w + x] = Math.sqrt(d[x]); }
+  return o;
+}
+function kabur(a, w, h, r) { const t = new Float32Array(w * h), o = new Float32Array(w * h), n = 2 * r + 1;
+  for (let y = 0; y < h; y++) { const b = y * w; let s = 0; for (let x = -r; x <= r; x++) s += a[b + clamp(x, 0, w - 1)];
+    for (let x = 0; x < w; x++) { t[b + x] = s / n; s += a[b + Math.min(w - 1, x + r + 1)] - a[b + Math.max(0, x - r)]; } }
+  for (let x = 0; x < w; x++) { let s = 0; for (let y = -r; y <= r; y++) s += t[clamp(y, 0, h - 1) * w + x];
+    for (let y = 0; y < h; y++) { o[y * w + x] = s / n; s += t[Math.min(h - 1, y + r + 1) * w + x] - t[Math.max(0, y - r) * w + x]; } }
+  return o; }
+const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const hx = s => [parseInt(s.slice(1, 3), 16) / 255, parseInt(s.slice(3, 5), 16) / 255, parseInt(s.slice(5, 7), 16) / 255];
+
+/* ---------------- [C] PANGGANG RELIEF ---------------- */
+const GW = Math.round((WIL.lon1 - WIL.lon0) * WIL.ppd), GH = Math.round((WIL.lat1 - WIL.lat0) * WIL.ppd), N = GW * GH, PPD = WIL.ppd;
+const gx = lon => (lon - WIL.lon0) * PPD, gy = lat => (WIL.lat1 - lat) * PPD;
+const WARNA = {   // palet panggangan (ganti di sini untuk palet alternatif)
+  hutan: hx('#5f9a47'), hutan2: hx('#7fb558'), kebun: hx('#b6c76a'), sawah: hx('#c2d36f'), tinggi: hx('#8f8a5a'), batu: hx('#b0a690'), pasir: hx('#f4e3b0'),
+  dangkal: hx('#7fe0d6'), paparan: hx('#3fb5cf'), dalam: hx('#2aa0c8'), palung: hx('#2487c0'), buih: hx('#ffffff')};
+const G = {};
+function panggang(DAR) {
+  const c = kanvas(GW, GH), x = c.getContext('2d'); x.fillStyle = '#fff'; x.beginPath();
+  DAR.forEach(p => { const k = p.kotak; if (k[2] < WIL.lon0 - 1 || k[0] > WIL.lon1 + 1 || k[3] < WIL.lat0 - 1 || k[1] > WIL.lat1 + 1) return;
+    p.forEach((q, i) => i ? x.lineTo(gx(q[0]), gy(q[1])) : x.moveTo(gx(q[0]), gy(q[1]))); x.closePath(); });
+  x.fill('evenodd');
+  const la = x.getImageData(0, 0, GW, GH).data, darA = new Float32Array(N), darat = new Uint8Array(N), laut = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { darA[i] = la[i * 4 + 3] / 255; darat[i] = darA[i] > .5 ? 1 : 0; laut[i] = 1 - darat[i]; }
+  const c2 = kanvas(GW, GH), x2 = c2.getContext('2d'); x2.filter = 'blur(10px)'; x2.fillStyle = '#fff'; x2.beginPath();
+  PAPARAN.forEach((q, i) => i ? x2.lineTo(gx(q[0]), gy(q[1])) : x2.moveTo(gx(q[0]), gy(q[1]))); x2.fill();
+  const pa = x2.getImageData(0, 0, GW, GH).data, luarPap = new Uint8Array(N); for (let i = 0; i < N; i++) luarPap[i] = pa[i * 4 + 3] > 127 ? 1 : 0;
+  const dLaut = jarak(laut, GW, GH), dDarat = jarak(darat, GW, GH), dPap = jarak(luarPap, GW, GH);
+  // punggung + gunung api
+  const tam = new Float32Array(N);
+  PUNGGUNG.forEach(([pts, Hm, w]) => { for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], R = w * 2.6, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    const c0 = Math.max(0, gx(Math.min(ax, bx) - R) | 0), c1 = Math.min(GW - 1, gx(Math.max(ax, bx) + R) | 0), r0 = Math.max(0, gy(Math.max(ay, by) + R) | 0), r1 = Math.min(GH - 1, gy(Math.min(ay, by) - R) | 0);
+    for (let r = r0; r <= r1; r++) { const lat = WIL.lat1 - (r + .5) / PPD; for (let k = c0; k <= c1; k++) { const lon = WIL.lon0 + (k + .5) / PPD;
+      const u = clamp(((lon - ax) * dx + (lat - ay) * dy) / L2), ex = lon - ax - dx * u, ey = lat - ay - dy * u, q = (ex * ex + ey * ey) / (w * w); if (q > 7) continue;
+      const v = Hm * Math.exp(-q), id = r * GW + k; if (v > tam[id]) tam[id] = v; } } } });
+  GUNUNG.forEach(([vx, vy, Hm]) => { const R = .5, c0 = Math.max(0, gx(vx - R) | 0), c1 = Math.min(GW - 1, gx(vx + R) | 0), r0 = Math.max(0, gy(vy + R) | 0), r1 = Math.min(GH - 1, gy(vy - R) | 0);
+    for (let r = r0; r <= r1; r++) { const lat = WIL.lat1 - (r + .5) / PPD; for (let k = c0; k <= c1; k++) { const lon = WIL.lon0 + (k + .5) / PPD, d = Math.hypot(lon - vx, lat - vy) / R; if (d >= 1) continue;
+      const a = Math.atan2(lat - vy, lon - vx), alur = .5 + .5 * Math.sin(a * 15 + vn(a * 2 + vx, d * 4, 4) * 5);
+      const v = (Hm * .6 * Math.pow(1 - d, 2.4) + Hm * .2 * Math.exp(-d * d * 16)) * (1 - .16 * alur * Math.sin(Math.PI * Math.min(1, d * 1.3))), id = r * GW + k; if (v > tam[id]) tam[id] = v; } } });
+  // tinggi (m): darat positif, laut = -kedalaman
+  const hm = new Float32Array(N);
+  for (let r = 0; r < GH; r++) { const lat = WIL.lat1 - (r + .5) / PPD; for (let k = 0; k < GW; k++) { const i = r * GW + k, lon = WIL.lon0 + (k + .5) / PPD;
+    if (darat[i]) { const ds = dLaut[i] / PPD, n = fbm(lon * 1.6, lat * 1.6, 11, 4), rn = rdg(lon * 2.4, lat * 2.4, 5, 4), m = sstep(0, .3, ds);
+      let h = 6 + (150 + 260 * n) * (1 - Math.exp(-ds / .45)); h += tam[i] * (.5 + .8 * rn) * m + 380 * rn * rn * m; h += 70 * (fbm(lon * 11, lat * 11, 3, 2) - .5) * m; hm[i] = Math.max(2, h); }
+    else { const dl = dDarat[i] / PPD, n = fbm(lon * .9, lat * .9, 7, 3), sh = pa[i * 4 + 3] / 255;
+      const dk = 14 + 80 * (1 - Math.exp(-dl / .6)) + (n - .5) * 24, dd = 200 + 3600 * (1 - Math.exp(-(dPap[i] / PPD) / 1.2)) * (.8 + .4 * n); hm[i] = -lerp(dd, dk, sh); } } }
+  // tinggi visual (unit dunia) + bayangan jatuh (setengah resolusi) + AO
+  const hv = new Float32Array(N); for (let i = 0; i < N; i++) hv[i] = Math.max(0, hm[i]) * SKALA_TINGGI; G.hv = hv;
+  const L = new THREE.Vector3(...MATAHARI).normalize(), px = 1 / PPD, SW = GW >> 1, SHh = GH >> 1, hs = new Float32Array(SW * SHh);
+  for (let r = 0; r < SHh; r++) for (let k = 0; k < SW; k++) { const i = r * 2 * GW + k * 2; hs[r * SW + k] = Math.max(hv[i], hv[i + 1], hv[i + GW], hv[i + GW + 1]); }
+  const hl = Math.hypot(L.x, L.z), sx = L.x / hl, sz = L.z / hl, naik = L.y / hl * 2 * px, bay = new Float32Array(SW * SHh);
+  for (let r = 0; r < SHh; r++) for (let k = 0; k < SW; k++) { const h0 = hs[r * SW + k]; let occ = 0;
+    for (let s = 1; s < 60; s++) { const xx = Math.round(k + sx * s), zz = Math.round(r + sz * s); if (xx < 0 || zz < 0 || xx >= SW || zz >= SHh) break;
+      const d = hs[zz * SW + xx] - (h0 + naik * s); if (d > 0) { occ = Math.max(occ, Math.min(1, d * 40)); if (occ >= 1) break; } }
+    bay[r * SW + k] = 1 - occ; }
+  const ao = kabur(hv, GW, GH, Math.round(.22 * PPD)), bayK = kabur(bay, SW, SHh, 1);
+  // warna akhir per piksel -> tekstur RGBA (A = air)
+  const tx = new Uint8Array(N * 4), amb = hx('#9aa9bd'), mat = hx('#fff0d6');
+  for (let r = 0; r < GH; r++) { const lat = WIL.lat1 - (r + .5) / PPD, rl = clamp(r, 1, GH - 2); for (let k = 0; k < GW; k++) {
+    const i = r * GW + k, lon = WIL.lon0 + (k + .5) / PPD, kl = clamp(k, 1, GW - 2), h = hm[i];
+    const dx = LERENG_BAYANG * (hv[rl * GW + kl + 1] - hv[rl * GW + kl - 1]) / (2 * px * KX), dz = LERENG_BAYANG * (hv[(rl + 1) * GW + kl] - hv[(rl - 1) * GW + kl]) / (2 * px), nl = Math.hypot(dx, 1, dz);
+    const lam = Math.max(0, (-dx * L.x + L.y - dz * L.z) / nl), sd = bayK[Math.min(SHh - 1, r >> 1) * SW + Math.min(SW - 1, k >> 1)], oc = clamp(1 - (ao[i] - hv[i]) * 7, .45, 1);
+    const halus = fbm(lon * 30, lat * 30, 21, 2);
+    let col, air = Math.round((1 - darA[i]) * 255);
+    if (h > 0) { const n = fbm(lon * 2.2 + 3, lat * 2.2, 13, 3), kb = sstep(.52, .62, fbm(lon * 7, lat * 7, 17, 3)) * (1 - sstep(150, 500, h));
+      col = mix3(WARNA.hutan, WARNA.hutan2, n); col = mix3(col, WARNA.kebun, kb * .8); col = mix3(col, WARNA.sawah, sstep(.55, .75, fbm(lon * .7 + 9, lat * .7, 29, 3)) * (1 - sstep(40, 300, h)) * .7);
+      col = mix3(col, WARNA.tinggi, sstep(900, 1900, h)); col = mix3(col, WARNA.batu, sstep(2300, 3300, h));
+      col = mix3(WARNA.pasir, col, sstep(3, 26, h) * sstep(.4, 1.6, dLaut[i]));
+      const lit = lam * sd; col = col.map((v, j) => v * (amb[j] * oc * .85 + mat[j] * 1.05 * lit) * (.92 + .16 * halus)); }
+    else { const d = -h, dl = dDarat[i] / PPD;
+      col = mix3(WARNA.dangkal, WARNA.paparan, sstep(18, 80, d)); col = mix3(col, WARNA.dalam, sstep(110, 900, d)); col = mix3(col, WARNA.palung, sstep(1500, 3800, d));
+      col = mix3(col, WARNA.buih, Math.exp(-dl / .028) * .55);                                    // pantai bercahaya
+      const gema = [.12, .26, .45].reduce((s, e, j) => s + Math.exp(-Math.pow((dl - e) / .012, 2)) * (.16 - j * .035), 0);   // gema garis pantai
+      col = mix3(col, WARNA.buih, gema); const sh = .78 + .22 * sd; col = col.map(v => v * sh * (.96 + .08 * halus)); }
+    const o = ((GH - 1 - r) * GW + k) * 4; tx[o] = clamp(col[0]) * 255; tx[o + 1] = clamp(col[1]) * 255; tx[o + 2] = clamp(col[2]) * 255; tx[o + 3] = air; } }
+  const T = new THREE.DataTexture(tx, GW, GH, THREE.RGBAFormat); T.magFilter = THREE.LinearFilter; T.minFilter = THREE.LinearMipmapLinearFilter;
+  T.generateMipmaps = true; T.anisotropy = 8; T.needsUpdate = true; G.T = T; G.L = L;
+}
+function tinggiDi(lon, lat) { const fx = clamp(gx(lon) - .5, 0, GW - 1.001), fy = clamp(gy(lat) - .5, 0, GH - 1.001), x0 = fx | 0, y0 = fy | 0, a = fx - x0, b = fy - y0, h = G.hv, i = y0 * GW + x0;
+  return lerp(lerp(h[i], h[i + 1], a), lerp(h[i + GW], h[i + GW + 1], a), b); }
+const keDunia = (lon, lat, y = 0) => new THREE.Vector3((lon - LONC) * KX, y, -(lat - LATC));
+
+/* ---------------- [D]+[E] three.js: bola dunia + medan ---------------- */
+const R3 = {};
+const GLSL_NOISE = `float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<4;k++){v+=a*vz(p);p*=2.07;a*=.5;}return v;}`;
+function teksturBola(DAR) {
+  const w = 4096, h = 2048, c = kanvas(w, h), x = c.getContext('2d'), X = lon => (lon + 180) / 360 * w, Y = lat => (90 - lat) / 180 * h;
+  const og = x.createLinearGradient(0, 0, 0, h); og.addColorStop(0, '#1b3d63'); og.addColorStop(.5, '#0f3a68'); og.addColorStop(1, '#1b3d63'); x.fillStyle = og; x.fillRect(0, 0, w, h);
+  // cincin yang melintasi garis 180° diputus (kalau tidak, muncul garis lurus melintang di bola)
+  const jalur = () => { x.beginPath(); DAR.forEach(p => { p.forEach((q, i) => i && Math.abs(q[0] - p[i - 1][0]) < 180 ? x.lineTo(X(q[0]), Y(q[1])) : x.moveTo(X(q[0]), Y(q[1]))); }); };
+  x.save(); x.filter = 'blur(16px)'; x.fillStyle = 'rgba(70,170,190,.55)'; jalur(); x.fill('evenodd'); x.restore();          // laut dangkal di tepi benua
+  x.save(); jalur(); x.clip('evenodd');
+  const lg = x.createLinearGradient(0, 0, 0, h);
+  [[0, '#eef3f5'], [.12, '#e4ecef'], [.19, '#6d7d55'], [.27, '#4e6a3a'], [.34, '#a8996a'], [.4, '#c9ad78'], [.46, '#3f6a30'], [.54, '#335f2a'], [.6, '#b9a06e'], [.66, '#8a8a5c'], [.74, '#5d7448'], [.86, '#e8eef0'], [1, '#f4f7f8']]
+    .forEach(([o, c]) => lg.addColorStop(o, c)); x.fillStyle = lg; x.fillRect(0, 0, w, h);
+  const r = rng(4); for (let i = 0; i < 40000; i++) { const v = r(); x.fillStyle = v < .5 ? 'rgba(20,40,10,.10)' : 'rgba(255,240,200,.07)'; const s = 4 + r() * 22; x.fillRect(r() * w, r() * h, s, s * .7); }
+  x.restore(); x.lineWidth = 2; x.strokeStyle = 'rgba(225,250,245,.55)'; jalur(); x.stroke();
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t;
+}
+function siapkanGL(DAR) {
+  const ren = new THREE.WebGLRenderer({canvas: $('#gl'), antialias: true, alpha: true, preserveDrawingBuffer: true});
+  ren.setPixelRatio(1); ren.setSize(W, H, false); ren.setClearColor(0x000000, 0); R3.ren = ren;
+  R3.cam = new THREE.PerspectiveCamera(30, W / H, .01, 400);
+  // --- bola dunia ---
+  const sb = new THREE.Scene(); R3.sb = sb; const UB = {tB: {value: teksturBola(DAR)}, uSun: {value: new THREE.Vector3(-.5, .45, .75).normalize()}};
+  const bola = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.ShaderMaterial({uniforms: UB,
+    vertexShader: `varying vec2 vUv;varying vec3 vN,vV;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader: `uniform sampler2D tB;uniform vec3 uSun;varying vec2 vUv;varying vec3 vN,vV;void main(){vec3 c=texture2D(tB,vUv).rgb;float l=max(dot(vN,uSun),0.);
+      vec3 col=c*(.28+1.05*smoothstep(-.15,.6,l));float fr=pow(1.-max(dot(vN,vV),0.),2.5);col=mix(col,vec3(.55,.8,1.),fr*.55);
+      vec3 hv=normalize(uSun+vV);float laut=step(c.b,c.r*.8+.25)<.5?1.:0.;col+=vec3(1.,.9,.75)*pow(max(dot(vN,hv),0.),60.)*.35*laut;gl_FragColor=vec4(col,1.);}`}));
+  const atm = new THREE.Mesh(new THREE.SphereGeometry(1.09, 96, 64), new THREE.ShaderMaterial({side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec3 vN,vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader: `varying vec3 vN,vV;void main(){float k=pow(smoothstep(0.,.42,-dot(vN,vV)),2.2);gl_FragColor=vec4(vec3(.42,.72,1.)*k*.9,k);}`}));
+  const putarX = new THREE.Group(), putarY = new THREE.Group(); putarY.add(bola); putarX.add(putarY); sb.add(putarX, atm); R3.putarX = putarX; R3.putarY = putarY;
+  // --- medan relief ---
+  const sm = new THREE.Scene(); R3.sm = sm; const MW = WIL.lon1 - WIL.lon0, MH = WIL.lat1 - WIL.lat0;
+  const U = {tW: {value: G.T}, uT: {value: 0}, uPantai: {value: 0}, uCam: {value: new THREE.Vector3()}, uSun: {value: G.L}, uKabut: {value: new THREE.Color('#bfe3ec')}, uJauh: {value: 8}};
+  R3.U = U;
+  const geo = new THREE.PlaneGeometry(MW * KX, MH, 580, 560); geo.rotateX(-Math.PI / 2); const pos = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, tinggiDi(WIL.lon0 + uv.getX(i) * MW, WIL.lat0 + uv.getY(i) * MH));
+  geo.computeBoundingSphere();
+  const FR = `uniform sampler2D tW;uniform float uT,uPantai,uJauh;uniform vec3 uCam,uSun,uKabut;varying vec2 vUv;varying vec3 vW;` + GLSL_NOISE + `
+    void main(){vec4 c=texture2D(tW,vUv);vec3 col=c.rgb;float m=c.a;
+      if(m>.01){vec2 p=vW.xz*34.;float a=fb(p+vec2(uT*.5,uT*.22)),b=fb(p*1.6-vec2(uT*.35,uT*.4)+7.);vec3 nr=normalize(vec3((a-.5)*.5,1.,(b-.5)*.5));
+        vec3 v=normalize(uCam-vW),h=normalize(v+uSun);col+=vec3(1.,.92,.76)*pow(max(dot(nr,h),0.),90.)*.8*m;
+        col+=vec3(.05,.07,.08)*(a-.5)*m;}
+      {vec2 q=vW.xz*64.;float b0=fb(q),bx=fb(q+vec2(.35,0.)),bz=fb(q+vec2(0.,.35));float jauh=1.-smoothstep(.004,.02,fwidth(vW.x));   // relief mikro darat
+       vec3 bn=normalize(vec3(-(bx-b0)*2.6,1.,-(bz-b0)*2.6));col*=mix(1.,(1.+.75*(dot(bn,uSun)-uSun.y))*(.93+.14*fb(q*2.3)),(1.-m)*jauh);}
+      float fw=max(fwidth(m),1e-4);float gl=1.-smoothstep(.3,1.5,abs(m-.5)/fw);col=mix(col,vec3(.93,1.,.96),gl*uPantai);
+      vec2 pc=vW.xz*.55+vec2(uT*.035,uT*.012);float cl=smoothstep(.52,.72,fb(pc)*.65+fb(pc*2.7+3.)*.35);col*=1.-.32*cl;
+      float ed=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y));col=mix(vec3(.15,.5,.68),col,smoothstep(0.,.05,ed));   // tepi kotak melebur ke laut luar
+      float d=length(vW-uCam);col=mix(col,uKabut,smoothstep(uJauh*.55,uJauh*1.7,d)*.75);gl_FragColor=vec4(col,1.);}`;
+  const medan = new THREE.Mesh(geo, new THREE.ShaderMaterial({uniforms: U, extensions: {derivatives: true},
+    vertexShader: `varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`, fragmentShader: FR}));
+  sm.add(medan);
+  // laut luar (di balik tepi kotak relief) supaya tepi tidak terlihat
+  const luar = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({uniforms: U,
+    vertexShader: `varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader: `uniform vec3 uCam,uKabut;uniform float uJauh;varying vec3 vW;void main(){vec3 c=vec3(.15,.5,.68);float d=length(vW-uCam);gl_FragColor=vec4(mix(c,uKabut,smoothstep(uJauh*.55,uJauh*1.7,d)*.75),1.);}`}));
+  luar.position.y = -.004; sm.add(luar);
+}
+
+/* ---------------- [F] KAMERA ---------------- */
+// bola: [t, lon tengah, lat tengah, jarak dari pusat bola]
+const KB = [[0, 146, 6, 3.4], [1.2, 132, 0, 2.5], [2.6, 120.2, -5.2, 1.45]];
+// medan: [t, lon sasaran, lat sasaran, jarak, arah (° dari utara, + = ke timur), miring ke bawah (°)]
+const KM = [[2.3, 119.8, -5.2, 14, 0, 86], [4.6, 119.9, -5.5, 8, -6, 68], [7.0, 120.0, -5.7, 5.6, -10, 58], [8.7, 120.05, -5.78, 4.6, -12, 52],
+  [11.0, 120.0, -5.6, 6.4, -6, 60], [13.9, 119.95, -5.55, 6.0, 0, 62],
+  [14.4, 119.6, -5.3, 3.8, -20, 50], [18, 119.95, -5.7, 3.3, -25, 48], [22, 120.3, -5.98, 2.9, -28, 46], [24.5, 120.45, -6.08, 2.6, -30, 44],
+  [25.2, 119.55, -5.3, 3.6, 20, 52], [28.5, 119.8, -5.58, 3.1, 14, 50], [32, 120.15, -5.55, 2.7, 8, 48], [35.4, 120.3, -5.58, 2.5, 0, 46],
+  [36.2, 120.3, -5.62, 2.7, -20, 50], [40, 120.38, -5.76, 2.4, -25, 48], [44.9, 120.45, -5.9, 2.3, -28, 46],
+  [46.2, 120.5, -6.0, 3.4, -30, 46], [50, 120.5, -6.1, 3.6, -10, 50], [54.2, 120.4, -6.0, 4.4, 5, 54],
+  [56.2, 120.1, -5.7, 6.0, 0, 60], [58.0, 120.1, -5.7, 6.6, 0, 62], [60.0, 120.3, -6.0, 5.0, -15, 52], [61.8, 120.3, -6.0, 5.6, -15, 55]];
+const geserX = t => pw(t, GESER);
+// kapal langsung (waktu video baru): dari ujung adegan feri -> panorama -> ikut kapal Makassar -> Benteng -> kembali ke kunci KM 46.2
+const KK = [[46.2, 120.45, -5.9, 2.3, -28, 46], [47.6, 119.75, -5.6, 5.4, -8, 58], [49.5, 119.5, -5.35, 3.6, -14, 50], [53.3, 119.55, -5.75, 3.2, -20, 48], [57, 119.8, -6.0, 3.0, -26, 47],
+  [61, 120.05, -6.12, 2.9, -28, 46], [64.7, 120.3, -6.12, 2.7, -30, 45], [67, 120.45, -6.04, 3.0, -30, 46], [68.7, 120.5, -6.0, 3.4, -30, 46]];
+function kurva(K, t) {   // Catmull-Rom pada nilai kunci, waktu tidak seragam -> selalu mulus, tidak berhenti di kunci
+  if (t <= K[0][0]) return K[0].slice(1); if (t >= K[K.length - 1][0]) return K[K.length - 1].slice(1);
+  let i = 0; while (K[i + 1][0] < t) i++; const a = K[Math.max(0, i - 1)], b = K[i], c = K[i + 1], d = K[Math.min(K.length - 1, i + 2)], u = (t - b[0]) / (c[0] - b[0]);
+  return b.slice(1).map((_, j) => { const p0 = a[j + 1], p1 = b[j + 1], p2 = c[j + 1], p3 = d[j + 1], m1 = (p2 - p0) / 2, m2 = (p3 - p1) / 2;
+    return (2 * u * u * u - 3 * u * u + 1) * p1 + (u * u * u - 2 * u * u + u) * m1 + (-2 * u * u * u + 3 * u * u) * p2 + (u * u * u - u * u) * m2; });
+}
+function kameraBola(t) { const k = E.io(seg(t, 0, 2.6)), tt = k * 2.6, [lon, lat, dj] = kurva(KB, tt), cam = R3.cam;
+  R3.putarY.rotation.y = -Math.PI / 2 - lon * DEG; R3.putarX.rotation.x = lat * DEG;
+  cam.position.set(nz(t * .5, 3) * .01, nz(t * .5, 4) * .01, dj); cam.near = Math.max(.01, (dj - 1) * .3); cam.far = dj + 2; cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0); cam.clearViewOffset(); cam.updateProjectionMatrix(); }
+function kameraMedan(t, to = t) { const sk = t >= WAKTU.SK[0] && t < WAKTU.SK[1], [lon, lat, dj, arah, mir] = sk ? kurva(KK, t) : kurva(KM, to), cam = R3.cam, a = (arah + nz(t * .3, 1) * .6) * DEG, m = (mir + nz(t * .3, 2) * .5) * DEG;
+  const sas = keDunia(lon, lat, 0), f = new THREE.Vector3(Math.sin(a) * Math.cos(m), -Math.sin(m), -Math.cos(a) * Math.cos(m));
+  cam.position.copy(sas).addScaledVector(f, -dj); cam.up.set(Math.sin(a), 1, -Math.cos(a)).normalize();   // arah tatap + atas: tanpa lompatan saat kamera tegak lurus
+  cam.near = dj * .03; cam.far = dj * 6; cam.lookAt(sas); const gx = geserX(to); if (gx) cam.setViewOffset(W, H, -gx, 0, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); R3.U.uCam.value.copy(cam.position); R3.U.uJauh.value = dj * 1.15; }
+const _v = new THREE.Vector3();
+function layar(v) { _v.copy(v).project(R3.cam); return {x: (_v.x * .5 + .5) * W, y: (-_v.y * .5 + .5) * H, ok: _v.z < 1 && _v.z > -1}; }
+
+/* ---------------- [G] LAPIS 2D: jalur, kapal, awan ---------------- */
+['#gl', '#ov', '#awan'].forEach(id => { const c = $(id); c.width = W; c.height = H; c.style.width = W + 'px'; c.style.height = H + 'px'; });
+const OV = $('#ov').getContext('2d'), AW = $('#awan').getContext('2d');
+function rapat(pts, langkah) { const o = []; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / langkah));
+  for (let k = i === 1 ? 0 : 1; k <= n; k++) o.push([lerp(ax, bx, k / n), lerp(ay, by, k / n)]); } return o; }
+function geser(pts, d) { return pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+  return [p[0] - dy / l * d, p[1] + dx / l * d]; }); }
+const JR = rapat(JALUR, .04), LAJUR = [geser(JR, .012), geser(JR, -.012).reverse()], CB = CABANG.map(c => rapat(c, .05));
+const panjang = p => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
+LAJUR.forEach(p => p.pj = panjang(p)); CB.forEach(p => p.pj = panjang(p));
+const KAPAL = []; { const r = rng(11); for (let i = 0; i < 3; i++) KAPAL.push({j: i % 2, u: i / 3, v: .1, w: 1.6});
+  }
+function titikDi(pts, u) { const f = clamp(u) * (pts.length - 1), i = Math.min(pts.length - 2, f | 0), k = f - i; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; }
+function garisLayar(pts, sampai, y = .002) { const o = []; const n = Math.max(2, Math.round(pts.length * sampai)); for (let i = 0; i < n; i++) { const p = pts[i]; o.push(layar(keDunia(p[0], p[1], y))); } return o; }
+function goresan(ps, lebar, warna, dash, off) { OV.beginPath(); ps.forEach((p, i) => i ? OV.lineTo(p.x, p.y) : OV.moveTo(p.x, p.y)); OV.lineWidth = lebar; OV.strokeStyle = warna;
+  OV.setLineDash(dash || []); OV.lineDashOffset = off || 0; OV.stroke(); OV.setLineDash([]); }
+function gambarJalurMedan(t, muncul, kpl) {
+  if (muncul <= 0) return; OV.lineCap = OV.lineJoin = 'round';
+  const ps = garisLayar(JR, muncul); OV.globalAlpha = .9;
+  goresan(ps, 20, 'rgba(255,190,90,.16)'); goresan(ps, 8, 'rgba(255,205,120,.35)'); goresan(ps, 3, '#fff1cf', [18, 16], -t * 60);
+  CB.forEach(c => { const q = garisLayar(c, muncul); goresan(q, 7, 'rgba(255,205,120,.22)'); goresan(q, 2, 'rgba(255,241,207,.8)', [10, 12], -t * 50); });
+  OV.globalAlpha = 1; if (kpl <= 0) return;
+  KAPAL.forEach((s, i) => { const pts = s.c != null ? CB[s.c] : LAJUR[s.j], u = (s.u + t * s.v) % 1, a = titikDi(pts, u), b = titikDi(pts, u + .004);
+    const P = layar(keDunia(a[0], a[1], .002)), Q = layar(keDunia(b[0], b[1], .002)); if (!P.ok) return;
+    const dx = Q.x - P.x, dy = Q.y - P.y, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, sk = clamp(l / (.004 * pts.pj) * .08 * s.w, 7, 26), ud = clamp(u * 12, 0, 1) * clamp((1 - u) * 12, 0, 1);
+    OV.globalAlpha = kpl * ud;
+    const g = OV.createLinearGradient(P.x, P.y, P.x - ux * sk * 4, P.y - uy * sk * 4); g.addColorStop(0, 'rgba(235,252,255,.75)'); g.addColorStop(1, 'rgba(235,252,255,0)');
+    OV.strokeStyle = g; OV.lineWidth = sk * .45; OV.beginPath(); OV.moveTo(P.x, P.y); OV.lineTo(P.x - ux * sk * 4, P.y - uy * sk * 4); OV.stroke();
+    OV.fillStyle = 'rgba(255,200,110,.28)'; OV.beginPath(); OV.arc(P.x, P.y, sk * .9, 0, 7); OV.fill();
+    OV.strokeStyle = i % 5 ? '#fff6e2' : '#ffc76e'; OV.lineWidth = sk * .42; OV.beginPath(); OV.moveTo(P.x - ux * sk * .5, P.y - uy * sk * .5); OV.lineTo(P.x + ux * sk * .5, P.y + uy * sk * .5); OV.stroke(); });
+  OV.globalAlpha = 1;
+}
+function gambarTitik(t, k) {   // cahaya pelabuhan berdenyut + cincin "titik tersempit"
+  if (k <= 0) return;
+  PELABUHAN.forEach((q, i) => { const P = layar(keDunia(q[0], q[1], .004)); if (!P.ok) return; const r = 26 + 6 * Math.sin(t * 3 + i * 2);
+    const g = OV.createRadialGradient(P.x, P.y, 0, P.x, P.y, r * 2); g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(.25, 'rgba(255,196,110,.55)'); g.addColorStop(1, 'rgba(255,170,70,0)');
+    OV.globalAlpha = k; OV.fillStyle = g; OV.beginPath(); OV.arc(P.x, P.y, r * 2, 0, 7); OV.fill(); });
+  const S = layar(keDunia(TITIK.sempit[0], TITIK.sempit[1], .004)), m = sstep(6.6, 7.1, t);
+  if (S.ok && m > 0) for (let j = 0; j < 2; j++) { const u = (t * .7 + j * .5) % 1; OV.globalAlpha = m * (1 - u); OV.strokeStyle = '#ffc76e'; OV.lineWidth = 4;
+    OV.beginPath(); OV.ellipse(S.x, S.y, 30 + 90 * u, (30 + 90 * u) * .6, 0, 0, 7); OV.stroke(); }
+  OV.globalAlpha = 1; }
+function bolaKeLayar(lon, lat) { const v = new THREE.Vector3(Math.cos(lat * DEG) * Math.cos(lon * DEG), Math.sin(lat * DEG), -Math.cos(lat * DEG) * Math.sin(lon * DEG)).multiplyScalar(1.004);
+  R3.putarY.localToWorld(v); const n = v.clone().normalize(), vis = n.dot(R3.cam.position.clone().sub(v).normalize()); const s = layar(v); s.vis = clamp(vis * 6); return s; }
+function slerpLL(a, b, k) { const A = new THREE.Vector3().setFromSphericalCoords(1, (90 - a[1]) * DEG, a[0] * DEG), B = new THREE.Vector3().setFromSphericalCoords(1, (90 - b[1]) * DEG, b[0] * DEG);
+  const om = Math.acos(clamp(A.dot(B), -1, 1)); if (om < 1e-5) return a; const s = Math.sin(om), v = A.multiplyScalar(Math.sin((1 - k) * om) / s).add(B.multiplyScalar(Math.sin(k * om) / s));
+  return [Math.atan2(v.x, v.z) / DEG, 90 - Math.acos(clamp(v.y, -1, 1)) / DEG]; }
+const DUNIA_R = DUNIA.map(r => { const o = []; for (let i = 1; i < r.length; i++) for (let k = i === 1 ? 0 : 1; k <= 12; k++) o.push(slerpLL(r[i - 1], r[i], k / 12)); return o; });
+function gambarJalurBola(t) {
+  const muncul = E.out(seg(t, .35, 1.9)); if (muncul <= 0) return bolaKeLayar(119.41, -5.15); OV.lineCap = OV.lineJoin = 'round';
+  DUNIA_R.forEach((r, ri) => { const masuk = ri < 3, n = Math.round(r.length * muncul), ps = []; for (let i = 0; i < n; i++) { const q = masuk ? r[i] : r[i]; ps.push(bolaKeLayar(q[0], q[1])); }
+    for (let i = 1; i < ps.length; i++) { const a = ps[i - 1], b = ps[i], al = Math.min(a.vis, b.vis); if (al <= 0) continue; OV.globalAlpha = al;
+      OV.strokeStyle = 'rgba(255,190,90,.3)'; OV.lineWidth = 12; OV.beginPath(); OV.moveTo(a.x, a.y); OV.lineTo(b.x, b.y); OV.stroke();
+      OV.strokeStyle = '#ffe2a6'; OV.lineWidth = 3.2; OV.beginPath(); OV.moveTo(a.x, a.y); OV.lineTo(b.x, b.y); OV.stroke(); }
+    for (let j = 0; j < 3; j++) { const u = ((t * .35 + j / 3 + ri * .17) % 1), idx = masuk ? u : 1 - u, q = r[Math.min(r.length - 1, Math.round(idx * (r.length - 1)))];
+      if (idx > muncul) continue; const s = bolaKeLayar(q[0], q[1]); if (s.vis <= 0) continue; OV.globalAlpha = s.vis; OV.fillStyle = '#fffaf0';
+      OV.beginPath(); OV.arc(s.x, s.y, 5.5, 0, 7); OV.fill(); } });
+  const S = bolaKeLayar(119.41, -5.15); OV.globalAlpha = S.vis * muncul; const rr = 26 + 10 * Math.sin(t * 6);
+  const g = OV.createRadialGradient(S.x, S.y, 0, S.x, S.y, rr * 2.4); g.addColorStop(0, 'rgba(255,236,190,.95)'); g.addColorStop(.3, 'rgba(255,190,90,.5)'); g.addColorStop(1, 'rgba(255,170,60,0)');
+  OV.fillStyle = g; OV.beginPath(); OV.arc(S.x, S.y, rr * 2.4, 0, 7); OV.fill(); OV.globalAlpha = 1; return S;
+}
+// awan transisi: gumpalan dipanggang sekali, digambar membesar saat kamera menembus
+const PUFF = []; { const r = rng(23); for (let k = 0; k < 4; k++) { const c = kanvas(512, 512), x = c.getContext('2d');
+  const B = Array.from({length: 40}, () => { const a = r() * 6.28, d = r() * 150; return [256 + Math.cos(a) * d, 256 + Math.sin(a) * d * .7, 46 + r() * 70]; });
+  [[.28, 'rgba(58,80,108,', .5], [-.18, 'rgba(222,232,240,', .34]].forEach(([oy, w, al]) => B.forEach(([px, py, rr]) => {   // bawah gelap kebiruan, atas terang
+    const g = x.createRadialGradient(px, py + rr * oy, 0, px, py + rr * oy, rr * (oy > 0 ? 1 : .8)); g.addColorStop(0, w + al + ')'); g.addColorStop(.65, w + al * .4 + ')'); g.addColorStop(1, w + '0)');
+    x.fillStyle = g; x.fillRect(0, 0, 512, 512); }));
+  PUFF.push(c); } }
+const AWAN = []; { const r = rng(31); for (let i = 0; i < 30; i++) AWAN.push({a: r() * 6.28, d: .1 + r() * .9, s: .9 + r() * 1.4, k: i % 4, o: r()}); }
+function gambarAwan(t) { AW.clearRect(0, 0, W, H); const tutup = sstep(1.7, 2.2, t) * (1 - sstep(2.5, 3.0, t));
+  if (t > 2.6) for (let i = 0; i < 4; i++) { const s = 1300 + i * 260, px = ((i * 397 + t * (38 + i * 14)) % (W + s)) - s / 2, py = H * (.14 + i * .22);   // kabut tipis lewat di depan lensa
+    AW.globalAlpha = .13 * sstep(2.6, 3.4, t); AW.drawImage(PUFF[i], px - s / 2, py - s / 2, s, s * .55); }
+  AW.globalAlpha = 1; if (tutup <= 0) return;
+  const z = Math.exp((t - 2.4) * 2.4), v = AW.createRadialGradient(W / 2, H * .48, 0, W / 2, H * .48, H * .7);   // dip ke biru laut gelap, BUKAN kilatan putih
+  v.addColorStop(0, 'rgba(22,58,92,1)'); v.addColorStop(1, 'rgba(6,20,38,1)'); AW.globalAlpha = sstep(.35, 1, tutup) * .9; AW.fillStyle = v; AW.fillRect(0, 0, W, H);
+  AWAN.forEach(c => { const rr = c.d * 900 * z, px = W / 2 + Math.cos(c.a) * rr, py = H * .48 + Math.sin(c.a) * rr * 1.5, s = 900 * c.s * (.6 + .5 * z);
+    AW.globalAlpha = clamp(tutup * 1.3) * (.6 + .3 * c.o); AW.drawImage(PUFF[c.k], px - s / 2, py - s / 2, s, s); });
+  AW.globalAlpha = 1; }
+
+/* ---------------- [H] TEKS, RUTE, INFO, SCENE ---------------- */
+/* Semua waktu ada di WAKTU/VO. Video dibuat dulu; suara menyesuaikan nanti (AT = detik mulai tiap klip VO). */
+const WAKTU = {S1: [0, 8.7], S2: [8.7, 15.2], S3: [15.2, 25.8], S4: [25.8, 36.7], S5: [36.7, 46.2], SK: [46.2, 68.7], S6: [68.7, 78.2], S7: [78.2, 85.5], S8: [85.5, 90]};
+const T_AKHIR = 90;
+const AT = [2.4, 8.8, 15.3, 25.9, 36.8, 46.3, 68.8, 78.3, 85.6];
+/* Adegan lama (S1–S8) disusun pada waktu aslinya. tOld(t) memetakan waktu video baru -> waktu adegan lama,
+   jadi kamera, garis rute, label, dan penanda kendaraan tetap sinkron walau durasi tiap adegan berubah. */
+function tOld(t) {
+  if (t < 8.7) return t;
+  if (t < 15.2) return 8.7 + (t - 8.7) * 5.2 / 6.5;
+  if (t < 25.8) return 13.9 + (t - 15.2);
+  if (t < 36.7) return 24.5 + (t - 25.8);
+  if (t < 46.2) return 35.4 + (t - 36.7);
+  if (t < 68.7) return 44.9 + Math.min(1.5, t - 46.2);
+  if (t < 78.2) return 46.4 + (t - 68.7) * 7.8 / 9.5;
+  if (t < 85.5) return 54.2 + (t - 78.2) * 3.8 / 7.3;
+  return 58.0 + (t - 85.5) * 3.8 / 4.5; }
+/* (tidak lagi dipakai: semua klip sudah punya waktu asli) perkiraan waktu kata: ±0,37 dtk/kata, jeda 0,35 dtk antar kalimat. Diganti waktu asli saat MP3 ada (mf.py kata). */
+function est(kal) { const o = []; let t = .12; kal.forEach(k => { const ws = k.split(' '), tot = ws.reduce((a, w) => a + w.length + 2, 0), d = ws.length * .37; let c = t;
+  ws.forEach(w => { const l = d * (w.length + 2) / tot; o.push(w, +c.toFixed(2), +(c + l * .92).toFixed(2)); c += l; }); t = c + .35; }); return o; }
+
+/* kata per klip VO (relatif awal klip; dari ElevenLabs). Dipakai subtitle sementara. */
+const VO = [
+  ['Selayar,', .08, .96, 'pulau', 1.12, 1.44, 'di', 1.48, 1.52, 'ujung', 1.6, 1.76, 'selatan', 1.84, 2.16, 'Sulawesi.', 2.2, 3.08, 'Dari', 3.39, 3.44, 'Makassar,', 3.52, 4.28, 'cuma', 4.4, 4.56, 'lima', 4.64, 4.8, 'puluh', 4.88, 5.0, 'menit', 5.04, 5.28, 'terbang!', 5.4, 6.16],
+  ['Ada', 0.08, 0.32, 'tiga', 0.4, 0.64, 'cara', 0.72, 0.96, 'ke', 1, 1.04, 'sana.', 1.12, 1.6, 'Lewat', 1.76, 2, 'udara,', 2.08, 2.88, 'darat', 2.96, 3.44, 'dan', 3.52, 3.6, 'laut,', 3.68, 4.32, 'atau', 4.4, 4.8, 'kapal', 4.88, 5.12, 'langsung.', 5.28, 5.92],
+  ['Mau', .08, .24, 'cepat?', .32, .92, 'Naik', 1.12, 1.28, 'pesawat', 1.36, 1.6, 'FlyJaya', 1.68, 2.24, 'dari', 2.28, 2.4, 'Makassar.', 2.48, 3.28, 'Terbang', 3.52, 3.92, 'Senin,', 4, 4.6, 'Rabu,', 4.72, 5.08, 'dan', 5.12, 5.2, 'Jumat,', 5.36, 5.88, 'berangkat', 6, 6.32, 'pukul', 6.4, 6.64, 'enam', 6.8, 6.96, 'lewat', 7.04, 7.28, 'dua', 7.36, 7.48, 'puluh', 7.52, 7.68, 'pagi.', 7.76, 8.44, 'Bagasi', 8.48, 8.8, 'gratis', 8.88, 9.36, 'sepuluh', 9.44, 9.68, 'kilo.', 9.76, 10.4],
+  ['Mau', .08, .24, 'petualangan?', .32, 1.16, 'Dari', 1.36, 1.52, 'Makassar,', 1.6, 2.28, 'menuju', 2.4, 2.72, 'Pelabuhan', 2.76, 3.12, 'Bira', 3.2, 3.52, 'di', 3.56, 3.6, 'Bulukumba.', 3.68, 4.32, 'Sekitar', 4.72, 5.12, 'dua', 5.2, 5.32, 'ratus', 5.36, 5.6, 'kilometer,', 5.68, 6.48, 'empat', 6.6, 6.8, 'sampai', 6.88, 7.2, 'lima', 7.28, 7.44, 'jam.', 7.52, 8, 'Bisa', 8.16, 8.4, 'naik', 8.44, 8.64, 'bus', 8.8, 8.96, 'dari', 9.04, 9.2, 'Terminal', 9.28, 9.68, 'Mallengkeri.', 9.76, 10.72],
+  ['Dari', .24, .32, 'Bira,', .4, 1.04, 'naik', 1.2, 1.44, 'feri', 1.56, 1.76, 'ke', 1.84, 1.92, 'Pelabuhan', 2, 2.4, 'Pamatata', 2.48, 3.04, 'di', 3.12, 3.2, 'Selayar.', 3.33, 4.16, 'Dua', 4.2, 4.32, 'kali', 4.4, 4.56, 'sehari,', 4.64, 5.28, 'kira-kira', 5.36, 6, 'dua', 6.24, 6.4, 'sampai', 6.56, 6.8, 'tiga', 6.88, 7.04, 'jam.', 7.2, 7.76, 'Nikmati', 7.84, 8.32, 'lautnya!', 8.36, 9.28],
+  ['Mau', 0.204, 0.24, 'santai?', 0.28, 1.04, 'Naik', 1.28, 1.52, 'kapal', 1.6, 1.76, 'Dharma', 1.84, 2.08, 'Kartika', 2.12, 2.72, 'langsung', 2.8, 3.2, 'dari', 3.28, 3.44, 'Pelabuhan', 3.52, 3.92, 'Soekarno-Hatta,', 3.96, 4.68, 'Makassar,', 4.72, 5.28, 'ke', 5.44, 5.52, 'Pelabuhan', 5.6, 6, 'Benteng,', 6.08, 6.52, 'Selayar.', 6.56, 7.36, 'Berangkat', 7.6, 8, 'malam', 8.12, 8.32, 'pukul', 8.4, 8.64, 'delapan,', 8.72, 9.36, 'tiba', 9.52, 9.76, 'pagi', 9.84, 10.16, 'sekitar', 10.24, 10.56, 'setengah', 10.64, 10.88, 'tujuh.', 10.96, 11.52, 'Kira-kira', 11.76, 12.4, 'sepuluh', 12.56, 12.8, 'setengah', 12.88, 13.12, 'jam.', 13.28, 13.76, 'Tiket', 14, 14.4, 'mulai', 14.48, 14.72, 'seratus', 14.8, 15.12, 'sembilan', 15.2, 15.52, 'puluh', 15.6, 15.72, 'ribu', 15.76, 15.96, 'rupiah.', 16, 16.68, 'Berlayar', 16.88, 17.28, 'dua', 17.36, 17.52, 'kali', 17.6, 17.76, 'seminggu,', 17.84, 18.48, 'hari', 18.56, 18.72, 'berangkatnya', 18.8, 19.36, 'berbeda', 19.48, 19.84, 'tiap', 19.92, 20.08, 'bulan.', 20.16, 20.64, 'Cek', 20.8, 20.96, 'jadwalnya', 21.04, 21.44, 'dulu', 21.48, 21.68, 'ya!', 21.76, 22.24],
+  ['Satu', .16, .4, 'tips:', .48, 1.2, 'jadwal', 1.36, 1.76, 'bisa', 1.84, 2, 'berubah', 2.08, 2.56, 'karena', 2.6, 2.8, 'cuaca.', 2.88, 3.92, 'Cek', 3.97, 4.08, 'dulu', 4.16, 4.32, 'di', 4.4, 4.48, 'Ferizy,', 4.52, 5.2, 'atau', 5.36, 5.68, 'telepon', 5.76, 6.16, 'ASDP,', 6.24, 7.28, 'seratus', 7.4, 7.76, 'sembilan', 7.84, 8.08, 'puluh', 8.16, 8.32, 'satu.', 8.4, 9.12],
+  ['Cepat,', 0.07, 0.68, 'seru,', 0.8, 1.4, 'atau', 1.52, 1.72, 'santai,', 1.76, 2.52, 'semuanya', 2.72, 3.28, 'sampai', 3.52, 3.84, 'di', 3.92, 4, 'Selayar.', 4.04, 4.88],
+  ['Selamat', .16, .48, 'datang', .56, .96, 'di', 1, 1.04, 'Selayar!', 1.12, 2]];
+const ADA_VO08 = true;    // klip penutup (vo-08) belum ada; ubah ke true setelah berkasnya dipasang
+const KATA = []; VO.forEach((v, i) => { if (i === 8 && !ADA_VO08) return; for (let k = 0; k < v.length; k += 3) KATA.push({w: v[k], t0: +(AT[i] + v[k + 1]).toFixed(3), t1: +(AT[i] + v[k + 2]).toFixed(3)}); });
+const DUR_VO = VO.map(v => +(v[v.length - 1] + .1).toFixed(2));
+/* vo-02 (tiga cara), vo-09 (kapal, baru) dan vo-07 (ringkasan) perlu direkam ulang; klip lain tetap */
+const BERKAS_VO = ['01', '02', '03', '04', '05', '09', '06', '07', '08'];
+const RENCANA_VO = DUR_VO.map((d, i) => ({src: 'assets/audio/vo-' + BERKAS_VO[i] + '.mp3', at: AT[i]}));   // dipasang di SCENE.audio.vo setelah berkas MP3 ada
+
+/* ---- tempat & rute (lon, lat). Posisi titik = perkiraan dari data peta 1:50 jt ---- */
+const TEMPAT = {mks: [119.41, -5.15, 'MAKASSAR'], jnp: [119.73, -5.68, 'JENEPONTO'], btg: [119.95, -5.56, 'BANTAENG'], blk: [120.19, -5.56, 'BULUKUMBA'],
+  tnb: [120.30, -5.51, 'TANAH BERU'], mks2: [119.38, -5.14, 'SOEKARNO-HATTA'], bnt: [120.42, -6.11, 'PEL. BENTENG'], bra: [120.40, -5.55, 'PELABUHAN BIRA'], pam: [120.53, -5.915, 'PAMATATA'], ksr: [120.46, -6.11, 'SELAYAR']};
+const R_UDARA = rapat([[119.41, -5.15], [119.75, -5.5], [120.1, -5.85], [120.46, -6.11]], .02);
+const R_DARAT = rapat([[119.41, -5.15], [119.47, -5.42], [119.73, -5.68], [119.95, -5.58], [120.19, -5.56], [120.30, -5.50], [120.40, -5.55]], .02);
+const R_FERI = rapat([[120.40, -5.55], [120.43, -5.68], [120.52, -5.74], [120.56, -5.84], [120.54, -5.91]], .02);
+const R_KAPAL = rapat([[119.38, -5.14], [119.33, -5.4], [119.33, -5.7], [119.55, -5.98], [119.9, -6.15], [120.25, -6.17], [120.42, -6.11]], .02);
+const yRute = (tipe, u, p) => tipe === 'udara' ? .2 + .55 * Math.sin(Math.PI * u) : tipe === 'darat' ? tinggiDi(p[0], p[1]) + .014 : .006;
+function pw(t, K) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) return lerp(K[i - 1][1], K[i][1], E.io(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][1]; }
+function jendela(t, W_) { for (const [a, b] of W_) if (t >= a && t <= b) return (t - a) / (b - a); return null; }
+/* kecerlangan tiap rute sepanjang video (1 = sorot, rendah = latar) */
+const TERANG = {
+  udara: [[0, 1], [24.2, 1], [25.0, .28], [54.2, .28], [55, 1]],
+  darat: [[0, 1], [13.9, 1], [14.6, .28], [24.2, .28], [25, 1], [35.4, 1], [36.2, .28], [54.2, .28], [55, 1]],
+  feri: [[0, 1], [13.9, 1], [14.6, .28], [35.2, .28], [36, 1], [44.9, 1], [45.6, .28], [54.2, .28], [55, 1]],
+  kapal: [[0, 0], [11.8, 0], [12.2, 1], [13.9, 1], [14.6, .28], [54.2, .28], [55, 1]]};
+/* kapal langsung menyala selama adegan kapal (waktu video baru) */
+const AK = tw => sstep(46.0, 46.8, tw) * (1 - sstep(68.7, 69.5, tw));
+const WIN_KAPAL_BARU = [[47.4, 66.6]];
+const WIN_MARKER = {pesawat: [[4.4, 8.4], [9.8, 13.4], [15.2, 23.3], [55, 58.2], [58.5, 61.7]], bus: [[10.2, 13.6], [25.4, 34.6], [55.2, 58.2]], feri: [[10.8, 13.8], [36.6, 43.8], [55.4, 58.4], [59, 61.7]], kapal: [[12.4, 13.8], [55.6, 58.4], [59.2, 61.7]]};
+const GARIS = {udara: {warna: '#ffd36e', halo: '255,190,90', pol: R_UDARA}, darat: {warna: '#ff9a62', halo: '255,130,70', pol: R_DARAT}, feri: {warna: '#8aeaff', halo: '90,210,255', pol: R_FERI}, kapal: {warna: '#d9c2ff', halo: '170,125,255', pol: R_KAPAL}};
+const MUNCUL_GARIS = {udara: [2.7, 4.6], darat: [9.6, 12.2], feri: [11.0, 13.2], kapal: [11.9, 13.4]};
+
+function polilin(R, f, tipe) { const n = Math.max(2, Math.round((R.length - 1) * f) + 1), o = [];
+  for (let i = 0; i < n && i < R.length; i++) { const p = R[i]; o.push(layar(keDunia(p[0], p[1], yRute(tipe, i / (R.length - 1), p)))); } return o; }
+function gambarGaris(tipe, t, tw = t) {
+  const g = GARIS[tipe], [a, b] = MUNCUL_GARIS[tipe], f = E.io(seg(t, a, b)); if (f <= 0) return;
+  const al = Math.max(pw(t, TERANG[tipe]), tipe === 'kapal' ? AK(tw) : 0), ps = polilin(g.pol, f, tipe); OV.lineCap = OV.lineJoin = 'round'; OV.globalAlpha = .95 * al;
+  goresan(ps, 24, `rgba(${g.halo},.16)`); goresan(ps, 10, `rgba(${g.halo},.38)`); goresan(ps, 4.5, g.warna === '#ffd36e' ? '#fff3cf' : '#ffffff', [18, 16], -tw * 60); OV.globalAlpha = 1; }
+function poli(pts) { OV.beginPath(); pts.forEach((p, i) => i ? OV.lineTo(p[0], p[1]) : OV.moveTo(p[0], p[1])); OV.closePath(); OV.fill(); OV.stroke(); }
+function ikonKendaraan(jenis, x, y, a, s, al) {
+  OV.save(); OV.globalAlpha = al; const g = OV.createRadialGradient(x, y, 0, x, y, s * 2.1); g.addColorStop(0, 'rgba(255,236,180,.6)'); g.addColorStop(1, 'rgba(255,200,100,0)');
+  OV.fillStyle = g; OV.beginPath(); OV.arc(x, y, s * 2.1, 0, 7); OV.fill(); OV.translate(x, y); OV.rotate(a); OV.scale(s, s); OV.lineJoin = 'round'; OV.strokeStyle = '#0d3a5c'; OV.lineWidth = .11;
+  if (jenis === 'pesawat') { OV.fillStyle = '#fffaf0';
+    poli([[1, 0], [.25, .13], [-.7, .1], [-.95, 0], [-.7, -.1], [.25, -.13]]); poli([[.2, .08], [-.35, 1], [-.62, 1], [-.3, .08]]); poli([[.2, -.08], [-.35, -1], [-.62, -1], [-.3, -.08]]);
+    poli([[-.7, .06], [-.95, .38], [-1.08, .38], [-.92, .06]]); poli([[-.7, -.06], [-.95, -.38], [-1.08, -.38], [-.92, -.06]]); }
+  else if (jenis === 'bus') { OV.fillStyle = '#ffd36e'; OV.beginPath(); OV.roundRect(-1.2, -.5, 2.4, 1, .25); OV.fill(); OV.stroke();
+    OV.fillStyle = '#1b5278'; OV.beginPath(); OV.roundRect(.55, -.38, .5, .76, .1); OV.fill(); [-.7, -.2, .3].forEach(k => { OV.beginPath(); OV.roundRect(k - .02, -.36, .36, .26, .06); OV.fill(); }); }
+  else { const kp = jenis === 'kapal'; OV.fillStyle = kp ? '#f1e8ff' : '#fffaf0'; poli([[1.4, 0], [.9, .6], [-1.1, .6], [-1.3, .38], [-1.3, -.38], [-1.1, -.6], [.9, -.6]]); OV.fillStyle = kp ? '#8a63ff' : '#ff8a5b'; OV.beginPath(); OV.roundRect(-.7, -.34, 1, .68, .12); OV.fill(); OV.stroke(); }
+  OV.restore(); }
+function gambarKendaraan(t, tw = t) {
+  [['pesawat', R_UDARA, 'udara', 34, 'udara'], ['bus', R_DARAT, 'darat', 24, 'darat'], ['feri', R_FERI, 'feri', 24, 'feri'], ['kapal', R_KAPAL, 'kapal', 30, 'kapal']].forEach(([j, R, tipe, s, kt]) => {
+    let u0 = jendela(t, WIN_MARKER[j]); if (u0 == null && j === 'kapal') u0 = jendela(tw, WIN_KAPAL_BARU); if (u0 == null) return; const u = j === 'pesawat' ? E.io(u0) : u0, p = titikDi(R, u), q = titikDi(R, Math.min(1, u + .012)), n = u > .985 ? titikDi(R, u - .012) : q;
+    const P = layar(keDunia(p[0], p[1], yRute(tipe, u, p))), Q = layar(keDunia(n[0], n[1], yRute(tipe, Math.min(1, u + .012), n)));
+    if (!P.ok) return; let a = Math.atan2(Q.y - P.y, Q.x - P.x); if (u > .985) a += Math.PI;
+    ikonKendaraan(j, P.x, P.y, a, s, clamp(u0 * 12) * clamp((1 - u0) * 12) * (.35 + .65 * Math.max(pw(t, TERANG[kt]), kt === 'kapal' ? AK(tw) : 0))); });
+}
+function titikCahaya(t, tw = t) {
+  const k = sstep(3.4, 4.2, t); if (k <= 0) return;
+  ['mks', 'ksr', 'bra', 'pam'].forEach((id, i) => { const q = TEMPAT[id], P = layar(keDunia(q[0], q[1], tinggiDi(q[0], q[1]) + .02)); if (!P.ok) return; const r = 20 + 5 * Math.sin(tw * 3 + i * 2);
+    const g = OV.createRadialGradient(P.x, P.y, 0, P.x, P.y, r * 2); g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(.25, 'rgba(255,196,110,.55)'); g.addColorStop(1, 'rgba(255,170,70,0)');
+    OV.globalAlpha = k * (id === 'pam' ? sstep(35, 36, t) : id === 'bra' ? sstep(9.5, 10.5, t) : 1); OV.fillStyle = g; OV.beginPath(); OV.arc(P.x, P.y, r * 2, 0, 7); OV.fill(); });
+  const S = layar(keDunia(TEMPAT.ksr[0], TEMPAT.ksr[1], .02)), m = Math.max(sstep(6.6, 7.1, t) * (1 - sstep(8.2, 8.6, t)), sstep(22.5, 23.2, t) * (1 - sstep(24.2, 24.5, t)), sstep(58.4, 59, t), sstep(64.5, 65.4, tw) * (1 - sstep(67.6, 68.6, tw)));
+  if (S.ok && m > 0) for (let j = 0; j < 2; j++) { const u = (tw * .7 + j * .5) % 1; OV.globalAlpha = m * (1 - u); OV.strokeStyle = '#ffc76e'; OV.lineWidth = 4; OV.beginPath(); OV.ellipse(S.x, S.y, 30 + 90 * u, (30 + 90 * u) * .6, 0, 0, 7); OV.stroke(); }
+  OV.globalAlpha = 1; }
+function bolaKeLayar2() { return bolaKeLayar(119.41, -5.15); }
+
+/* ---- label di peta (dot + garis + teks), tiap tempat punya jendela tampil ---- */
+const LAB = {};
+/* [id, tempat, dx, dy, jendela tampil]. Dua varian untuk Makassar supaya tidak menimpa judul adegan 1 */
+const LAB_DEF = [['mks_a', 'mks', -150, 60, [[6.0, 8.3]]], ['mks_b', 'mks', 150, -80, [[9.4, 13.8], [14.4, 18.5], [25.0, 33.0]]],
+  ['jnp', 'jnp', 150, 60, [[28.4, 32.0]]], ['btg', 'btg', 150, -60, [[30.2, 34.0]]], ['blk', 'blk', 150, 60, [[32.0, 35.2]]], ['tnb', 'tnb', 130, -90, [[33.4, 35.3]]],
+  ['bra', 'bra', -130, -70, [[10.4, 13.8], [34.2, 44.8]]], ['pam', 'pam', 160, 60, [[38.4, 44.8]]], ['ksr', 'ksr', 150, 70, [[9.8, 13.8], [19.6, 24.4], [46.45, 54.0]]],
+  ['mks2', 'mks2', 110, -70, [[45.8, 46.6]]], ['bnt', 'bnt', -120, 120, [[45.8, 46.6]]]];
+LAB_DEF.forEach(([id, k, dx, dy]) => LAB[id] = label({dx, dy, teks: TEMPAT[k][2], warna: k === 'ksr' ? '#ffd36e' : '#fff1cf', ukuran: 38}));
+function labelPeta(t) { LAB_DEF.forEach(([id, k, , , W_]) => { const q = TEMPAT[k]; let a = 1e9, b = 1e9; for (const [x, y] of W_) if (t >= x && t < y) { a = x; b = y; }
+  const P = layar(keDunia(q[0], q[1], tinggiDi(q[0], q[1]) + .03)); LAB[id].atur(t, a, b, P.x, P.y); }); }
+
+/* ---- ikon SVG garis ---- */
+const IK = {
+  pesawat: '<path d="M32 5c2 0 3.5 2 3.5 5v14l22 13v5L35.500 42v11l6 5v4L32 59l-9.500 3v-4l6-5V42L6.500 47v-5l22-13V10c0-3 1.500-5 3.500-5z"/>',
+  bus: '<rect x="8" y="10" width="48" height="38" rx="9"/><path d="M8 30h48M17 18h30M20 48v7M44 48v7"/><circle cx="19" cy="39" r="3"/><circle cx="45" cy="39" r="3"/>',
+  feri: '<path d="M5 38l6 13h42l6-13z"/><path d="M15 38V25h34v13M23 25v-8h18v8"/><path d="M4 58c6 0 6-3 12-3s6 3 12 3 6-3 12-3 6 3 12 3 6-3 12-3"/>',
+  koper: '<rect x="10" y="20" width="44" height="34" rx="7"/><path d="M24 20v-7h16v7M10 35h44"/>',
+  awan: '<path d="M18 44h30a10 10 0 0 0 1-20 14 14 0 0 0-27-3 11 11 0 0 0-4 23z"/><path d="M24 51l-3 8M34 51l-3 8M44 51l-3 8"/>',
+  tiket: '<path d="M5 19h54v9a5 5 0 0 0 0 10v9H5v-9a5 5 0 0 0 0-10z"/><path d="M41 19v28" stroke-dasharray="4 4"/>',
+  telepon: '<path d="M16 8h14l4 12-8 5a34 34 0 0 0 13 13l5-8 12 4v14a6 6 0 0 1-6 6C27 54 10 37 10 14a6 6 0 0 1 6-6z"/>',
+  pin: '<path d="M32 59S12 39 12 26a20 20 0 0 1 40 0c0 13-20 33-20 33z"/><circle cx="32" cy="26" r="7"/>',
+  jam: '<circle cx="32" cy="32" r="24"/><path d="M32 16v16l10 6"/>'};
+const ik = n => `<div class="ik"><svg viewBox="0 0 64 64">${IK[n]}</svg></div>`;
+const baris = (n, h) => `<div class="r">${ik(n)}<div class="tx">${h}</div></div>`;
+const HARI = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'], HARI_ON = [0, 2, 4];
+
+$('#info').innerHTML = `
+<div class="hdr" id="h2"><div class="k">TIGA CARA KE SELAYAR</div><div class="t">PILIH JALURMU</div></div>
+<div class="pnl" id="p2">
+  ${baris('pesawat', '<b>UDARA</b> · terbang langsung<small>Makassar → Selayar</small>')}
+  <div class="r"><div class="ik2">${ik('bus')}${ik('feri')}</div><div class="tx"><b>DARAT + LAUT</b> · mobil atau bus, lalu feri<small>Makassar → Bira → Pamatata (Selayar)</small></div></div>
+  ${baris('feri', '<b>KAPAL LANGSUNG</b> · semalam di laut<small>Pel. Soekarno-Hatta → Pel. Benteng</small>')}
+</div>
+<div class="pil" id="pU"><svg viewBox="0 0 64 64">${IK.pesawat}</svg>UDARA</div>
+<div class="pil" id="pD"><svg viewBox="0 0 64 64">${IK.bus}</svg>DARAT</div>
+<div class="pil" id="pF"><svg viewBox="0 0 64 64">${IK.feri}</svg>FERI</div>
+<div class="pil" id="pL"><svg viewBox="0 0 64 64">${IK.feri}</svg>KAPAL</div>
+
+<div class="hdr" id="h3"><div class="k">CARA 1 · PESAWAT</div><div class="t">TERBANG ±50 MENIT</div></div>
+<div class="pnl" id="p3">
+  ${baris('pesawat', '<b>FlyJaya</b><small>Makassar (UPG) → Selayar (KSR)</small>')}
+  <div class="r"><div class="hr"><div class="lbl">HARI TERBANG</div><div class="hari">${HARI.map((h, i) => `<i class="${HARI_ON.includes(i) ? 'on' : ''}">${h}</i>`).join('')}</div></div></div>
+  <div class="r tlr"><div class="tm"><b>06.20</b><small>MAKASSAR</small></div><div class="trk"><span class="dur">±50 menit</span><i class="lin"></i><svg class="pl" viewBox="0 0 64 64">${IK.pesawat}</svg></div><div class="tm"><b>07.10</b><small>SELAYAR</small></div></div>
+  ${baris('koper', '<b>Bagasi gratis 10 kg</b><small>Waktu setempat (WITA)</small>')}
+</div>
+<div class="fn" id="f3">Jadwal per November 2026, dapat berubah. Sumber: Disparbud Kab. Kepulauan Selayar</div>
+
+<div class="hdr" id="h4"><div class="k">CARA 2 · DARAT</div><div class="t">MAKASSAR → BIRA</div></div>
+<div class="pnl" id="p4">
+  ${baris('bus', '<b><span id="km">0</span> / 200 km</b> · sekitar 4–5 jam<small>Mobil/rental, atau bus dari Terminal Mallengkeri (reservasi 1–2 hari sebelumnya)</small>')}
+  ${baris('pin', '<b>Lewat:</b> Jeneponto, Bantaeng, Bulukumba<small>Bantaeng sekitar km 120 dari Makassar</small>')}
+  ${baris('pin', '<b>Mampir:</b> Pantai Marina &amp; Seruni, kampung perahu Phinisi (Tanah Beru)<small>Pantai Bira hanya ±2 km dari pelabuhan</small>')}
+</div>
+<div class="fn" id="f4">Waktu tempuh perkiraan, tergantung lalu lintas. Sumber: Disparbud Kab. Kepulauan Selayar, Journey Beyond Horizon</div>
+
+<div class="hdr" id="h5"><div class="k">CARA 2 · LAUT</div><div class="t">FERI BIRA → PAMATATA</div></div>
+<div class="pnl" id="p5">
+  ${baris('feri', '<b>2–3 jam</b> menyeberang<small>2 trip setiap hari · ASDP</small>')}
+  <div class="r"><div class="jd"><div class="lbl">JADWAL NORMAL</div>
+    <div class="jr"><span>Keberangkatan</span><b>08.00</b><b>11.00</b></div></div></div>
+  ${baris('awan', 'Jadwal <b>berubah tergantung kondisi</b><small>Biasanya diinformasikan 1 hari sebelum keberangkatan</small>')}
+  ${baris('tiket', 'Cek <b>story IG ASDP Selayar</b><small>Jadwal diperbarui setiap hari · tiket: trip.ferizy.com</small>')}
+</div>
+<div class="fn" id="f5">Sumber jadwal: story IG ASDP Selayar, diperbarui setiap hari.</div>
+
+<div class="hdr" id="hK"><div class="k">CARA 3 · KAPAL LANGSUNG</div><div class="t">MAKASSAR → BENTENG</div></div>
+<div class="pnl" id="pK">
+  ${baris('feri', '<b>KM Dharma Kartika</b><small>Kapal ro-ro · Dharma Lautan Utama (DLU)</small>')}
+  <div class="r tlr"><div class="tm"><b>20.00</b><small>MAKASSAR</small></div><div class="trk"><span class="dur">±10,5 jam</span><i class="lin"></i><svg class="pl" viewBox="0 0 64 64">${IK.feri}</svg></div><div class="tm"><b>06.30</b><small>BENTENG</small></div></div>
+  ${baris('tiket', '<b>Rp190.000</b> duduk · <b>Rp200.000</b> tidur<small>Tiket ekonomi dewasa, per orang</small>')}
+  ${baris('jam', '<b>2× seminggu</b> · hari berbeda tiap bulan<small>Okt 2026: Selasa &amp; Jumat · cek jadwal terbaru</small>')}
+  ${baris('telepon', '<b>0851-2211-9250</b><small>Info &amp; reservasi DLU Ferry</small>')}
+</div>
+<div class="fn" id="fK">Jadwal &amp; tarif per Oktober 2026, bisa berubah. Tiba di pelabuhan lebih awal sebelum pukul 20.00. Sumber: Jawa Pos, DLU Ferry</div>
+
+<div class="hdr" id="h6"><div class="k">TIPS PENTING</div><div class="t">SEBELUM BERANGKAT</div></div>
+<div class="pnl" id="p6">
+  ${baris('awan', 'Jadwal pesawat &amp; feri bisa berubah karena <b>cuaca</b>')}
+  ${baris('tiket', 'Cek jadwal &amp; pesan tiket feri: <b>trip.ferizy.com</b>')}
+  ${baris('telepon', 'Telepon / WA ASDP: <b>191</b> atau <b>08111021191</b>')}
+  ${baris('bus', 'Musim mudik: <b>naik bus</b>, antre feri bisa panjang')}
+  ${baris('jam', 'Naik kapal: tiba di pelabuhan <b>lebih awal</b>, sebelum pukul 20.00')}
+</div>
+
+<div class="hdr" id="h7"><div class="k">RINGKASNYA</div><div class="t">CEPAT, SERU, ATAU SANTAI</div></div>
+<div class="krt" id="kA"><div class="kc"><div class="kh">${ik('pesawat')}<span>PESAWAT</span></div><div class="kb">±50 mnt</div></div>
+  <div class="kr"><div class="kl">Senin · Rabu · Jumat</div><div class="kl">Berangkat 06.20 WITA</div><div class="kl">Bagasi gratis 10 kg</div><div class="tag">PALING CEPAT</div></div></div>
+<div class="krt" id="kB"><div class="kc"><div class="kh"><div class="ik2">${ik('bus')}${ik('feri')}</div><span>DARAT + FERI</span></div><div class="kb">±6–8 jam</div></div>
+  <div class="kr"><div class="kl">±200 km ke Bira (4–5 jam)</div><div class="kl">Feri 2–3 jam, 2 trip/hari</div><div class="kl">Bisa mampir sepanjang jalan</div><div class="tag">PALING SERU</div></div></div>
+<div class="krt" id="kC"><div class="kc"><div class="kh">${ik('feri')}<span>KAPAL LANGSUNG</span></div><div class="kb">±10,5 jam</div></div>
+  <div class="kr"><div class="kl">Berangkat 20.00 · tiba ±06.30</div><div class="kl">Mulai Rp190.000 per orang</div><div class="kl">2× seminggu · cek jadwal</div><div class="tag">PALING SANTAI</div></div></div>
+<div class="fn" id="f7">Total darat + feri adalah perkiraan, belum termasuk menunggu kapal.</div>
+
+<div id="akhir"><div class="a1">SELAMAT DATANG</div><div class="a2">DI SELAYAR</div><div class="a3">Jadwal dapat berubah. Cek ulang sebelum berangkat.</div>
+  <div class="a4">Sumber: Disparbud Kab. Kepulauan Selayar · ASDP · Dharma Lautan Utama · Jawa Pos · Wonderful Selayar · Journey Beyond Horizon</div></div>`;
+
+function muncul(el, t, a, b, dy = 26) { const k = E.out(seg(t, a, a + .55)), h = 1 - E.in(seg(t, b, b + .35)); el.style.opacity = k * h; el.style.transform = `translateY(${(1 - k) * dy}px)`; }
+function panel(id, t, a, b) { const el = $('#' + id); muncul(el, t, a, b); el.querySelectorAll('.r').forEach((r, i) => { const k = E.out(seg(t, a + .3 + i * .38, a + .85 + i * .38)); r.style.opacity = k; r.style.transform = `translateX(${(1 - k) * -30}px)`; }); }
+function infoFrame(t) {
+  const to = tOld(t), [aK, bK] = WAKTU.SK, [a2, b2] = WAKTU.S2, [a3, b3] = WAKTU.S3, [a4, b4] = WAKTU.S4, [a5, b5] = WAKTU.S5, [a6, b6] = WAKTU.S6, [a7, b7] = WAKTU.S7, [a8] = WAKTU.S8;
+  muncul($('#h2'), t, a2 + .3, b2 - .4); panel('p2', t, a2 + .6, b2 - .4);
+  muncul($('#h3'), t, a3 + .2, b3 - .4); panel('p3', t, a3 + .5, b3 - .4); muncul($('#f3'), t, a3 + 3, b3 - .4, 10);
+  muncul($('#h4'), t, a4 + .2, b4 - .4); panel('p4', t, a4 + .5, b4 - .4); muncul($('#f4'), t, a4 + 3, b4 - .4, 10);
+  muncul($('#h5'), t, a5 + .2, b5 - .4); panel('p5', t, a5 + .5, b5 - .4); muncul($('#f5'), t, a5 + 3, b5 - .4, 10);
+  muncul($('#hK'), t, aK + .2, bK - .5); panel('pK', t, aK + .5, bK - .5); muncul($('#fK'), t, aK + 5, bK - .5, 10);
+  muncul($('#h6'), t, a6 + .2, b6 - .3); panel('p6', t, a6 + .5, b6 - .3);
+  muncul($('#h7'), t, a7 + .1, b7 - .3);
+  [['kA', 0], ['kB', .45], ['kC', .9]].forEach(([id, d]) => muncul($('#' + id), t, a7 + .3 + d, b7 - .3, 30)); muncul($('#f7'), t, a7 + 1.4, b7 - .3, 10);
+  muncul($('#akhir'), t, a8 + .15, 1e9, 30);
+  /* penghitung km & pesawat di garis waktu */
+  $('#km').textContent = Math.round(200 * E.io(seg(to, 25.4, 34.6)));
+  const trk = $('#p3 .trk'), pl = $('#p3 .pl'), u = E.io(seg(to, 15.2, 23.3)); pl.style.left = (u * (trk.offsetWidth - 44)) + 'px';
+  const trkK = $('#pK .trk'), plK = $('#pK .pl'), uK = clamp((t - 47.4) / 19.2); plK.style.left = (uK * (trkK.offsetWidth - 54)) + 'px';
+  /* pil penanda rute di S2 dan S7 */
+  const pilK = E.out(seg(to, 10.4, 10.9)) * (1 - seg(to, 13.5, 13.9)), pilL = E.out(seg(to, 12.4, 12.9)) * (1 - seg(to, 13.5, 13.9));
+  [['pU', R_UDARA, 'udara', .5, -70, -40], ['pD', R_DARAT, 'darat', .4, 20, 30], ['pF', R_FERI, 'feri', .5, 30, -10], ['pL', R_KAPAL, 'kapal', .45, -200, 10]].forEach(([id, R, tipe, u_, dx, dy]) => { const p = titikDi(R, u_), P = layar(keDunia(p[0], p[1], yRute(tipe, u_, p))), el = $('#' + id), k = id === 'pL' ? pilL : pilK;
+    el.style.opacity = P.ok ? k : 0; el.style.transform = `translate(${P.x + dx}px,${P.y + dy - 30 * (1 - k)}px)`; });
+}
+
+/* ---- teks pembuka (adegan 1) ---- */
+const K1 = $('#kick1'), K2 = $('#kick2'), JUD = $('#judul'), HIT = $('#hit');
+[K1, K2, JUD].forEach(e => { e.style.left = AMAN.kiri + 'px'; e.style.right = (W - AMAN.kanan) + 'px'; });
+K1.style.top = (AMAN.atas + 10) + 'px'; HIT.style.top = (AMAN.bawah - 290) + 'px'; $('#scrimB').style.top = (AMAN.bawah - 360) + 'px'; K2.style.top = (AMAN.atas + 10) + 'px'; JUD.style.top = (AMAN.atas + 96) + 'px';
+const L_SEL = label({dx: 150, dy: -200, teks: 'Sulawesi Selatan', warna: '#ffc76e', ukuran: 54});
+function tempel(el, lon, lat, t, a, b, dy = 0) { const p = layar(keDunia(lon, lat, tinggiDi(lon, lat) + .02)), k = E.out(seg(t, a, a + .6)) * (1 - seg(t, b, b + .3));
+  const w2 = el.offsetWidth / 2, x = clamp(p.x, AMAN.kiri + w2, AMAN.kanan - w2);
+  el.style.opacity = k; el.style.transform = `translate(${x - w2}px,${p.y - el.offsetHeight / 2 + dy + (1 - k) * 24}px)`; }
+
+const GESER = [[0, 0], [8.4, 0], [9.6, 330], [57.2, 330], [58.4, 0]];
+const SCENE = {
+  dur: T_AKHIR,
+  kata: KATA,
+  sub: {gaya: 'polos', maks: 4, font: "800 62px 'Pathway Extreme'", warna: '#fffaf0', aksen: '#ffd36e',
+    kunci: ['selayar', 'lima', 'puluh', 'menit', 'udara', 'darat', 'laut', 'pesawat', 'flyjaya', 'senin', 'rabu', 'jumat', 'enam', 'bira', 'feri', 'pamatata', 'cuaca', 'ferizy', 'asdp', 'seratus', 'cepat', 'seru', 'santai', 'selamat', 'kapal', 'dharma', 'kartika', 'benteng', 'malam', 'pagi', 'tiga'],
+    y: () => ({x: W / 2, y: H - 92})},
+  audio: {vo: RENCANA_VO.map((v, i) => ({...v, teks: VO[i].filter((_, k) => k % 3 === 0).join(' ')})).filter((v, i) => i < 8 || ADA_VO08), sfx: [
+    {src:'assets/audio/sfx-01-whoosh-awan.mp3', at:1.2, vol:.55},
+    {src:'assets/audio/sfx-02-ting.mp3', at:5.4, vol:.6},
+    {src:'assets/audio/sfx-03-swish.mp3', at:11.0, vol:.5},
+    {src:'assets/audio/sfx-04-pesawat.mp3', at:16.0, vol:.22},
+    {src:'assets/audio/sfx-05-bus.mp3', at:27.0, vol:.22},
+    {src:'assets/audio/sfx-06-ombak-feri.mp3', at:37.8, vol:.35},
+    {src:'assets/audio/sfx-07-klakson-kapal.mp3', at:65.8, vol:.3},
+    {src:'assets/audio/sfx-09-pop.mp3', at:69.2, vol:.5},
+    {src:'assets/audio/sfx-10-ombak-burung.mp3', at:85.5, vol:.28}],
+    loops: [{src:'assets/audio/sfx-08-laut-malam.mp3', a:49.0, b:68.7, vol:.16}], music: null},
+  muat() {
+    const DAR = bacaDaratan();
+    if (!DAR) { $('#galat').style.display = 'block'; __errs.push('daratan-50m.js tidak ditemukan di folder proyek (salin dari assets/gaya/peta-relief/)'); return; }
+    panggang(DAR); siapkanGL(DAR); G.siap = true; grainOn(.14);
+  },
+  build(tl) {
+    wIn(tl, K1, .25, {st: .05}); tl.to('#kick1 .ln', {width: 300, duration: .6, ease: 'power2.out'}, .6); wOut(tl, K1, 2.05);
+    wIn(tl, K2, 3.0, {st: .05}); tl.to('#kick2 .ln', {width: 260, duration: .6, ease: 'power2.out'}, 3.3); wOut(tl, K2, 8.0);
+    wIn(tl, JUD, 3.15, {st: .12, b: 16}); wOut(tl, JUD, 8.0);
+  },
+  frame(t) {
+    if (!G.siap) return;
+    const bolaFase = t < 2.45, to = tOld(t); OV.clearRect(0, 0, W, H);
+    $('#angkasa').style.opacity = bolaFase ? 1 : 0; $('#langit').style.opacity = bolaFase ? 0 : 1;
+    $('#tilt').style.opacity = bolaFase ? 0 : sstep(2.6, 3.6, t); $('#scrimB').style.opacity = sstep(5.2, 5.8, t) * (1 - sstep(8.0, 8.5, t));
+    $('#scrimC').style.opacity = sstep(2.8, 3.6, t);
+    if (bolaFase) {
+      kameraBola(t); R3.ren.render(R3.sb, R3.cam); const S = gambarJalurBola(t);
+      L_SEL.atur(t, 1.15, 2.0, S.x, S.y);
+      Object.keys(LAB).forEach(k => LAB[k].atur(t, 1e9));
+    } else {
+      L_SEL.atur(t, 1.15, 2.0);
+      kameraMedan(t, to); R3.U.uT.value = t; R3.U.uPantai.value = .55 * sstep(2.8, 4, t); R3.ren.render(R3.sm, R3.cam);
+      ['kapal', 'feri', 'darat', 'udara'].forEach(k => gambarGaris(k, to, t)); titikCahaya(to, t); gambarKendaraan(to, t); labelPeta(to);
+    }
+    tempel($('#pMal'), ...TITIK.mal, t, 4.3, 8.2); $('#pSum').style.display = 'none';
+    gambarAwan(t);
+    const kh = E.out(seg(t, 5.3, 5.8)) * (1 - seg(t, 8.0, 8.5)); HIT.style.opacity = kh; HIT.style.transform = `translateY(${(1 - kh) * 30}px)`;
+    $('#nv').textContent = Math.round(50 * E.out(seg(t, 5.3, 7.0)));
+    infoFrame(t);
+  }
+};
